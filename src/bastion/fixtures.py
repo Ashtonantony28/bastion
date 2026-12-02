@@ -20,7 +20,10 @@ from bastion.ingest.fdic import ALM_FIELDS, FAILURE_FIELDS, FINANCIAL_FIELDS, IN
 from bastion.ingest.fred import SERIES
 
 SEED = 20261119
-QUARTERLY_SERIES = {"GDPC1", "DRSFRMACBS", "CORSFRMACBS", "DRCCLACBS"}
+QUARTERLY_SERIES = {
+    "GDPC1", "DRSFRMACBS", "CORSFRMACBS", "DRCCLACBS",
+    "CORALACBS", "CORBLACBS", "CORCREXFACBS", "CORCCACBS", "COROCLACBS",
+}  # fmt: skip
 SCENARIO_HEADER = [
     "Scenario Name", "Date", "Real GDP growth", "Nominal GDP growth",
     "Real disposable income growth", "Nominal disposable income growth", "Unemployment rate",

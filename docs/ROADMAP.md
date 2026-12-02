@@ -12,7 +12,7 @@ Full milestone definitions and Verify commands: [PLAN.md §6](PLAN.md).
 | M5 | Counterparty risk (EE/PFE, CVA, SA-CCR) | **done** ([results](results/m5-counterparty-risk.md), ADR 0008) |
 | M6 | Liquidity, ALM, IRRBB | **done** ([results](results/m6-alm-liquidity.md), ADR 0007) |
 | M7 | SVB case study + bank early-warning model | **done** ([SVB](results/m7-svb-case-study.md), [EWS](results/m7-early-warning.md)) |
-| M8 | Stress testing | after M3 + M6 |
+| M8 | Stress testing | stage 1 (top-down) **done** ([results](results/m8-stress-testing.md), ADR 0009); stage 2 needs M3 |
 | M9 | Fraud | needs Kaggle |
 | M10 | AML | needs Kaggle |
 | M11 | Model risk management | after one model per pillar |
