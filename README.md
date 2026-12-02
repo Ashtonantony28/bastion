@@ -8,7 +8,7 @@ analytics, a CCAR-style stress test, and an SR 11-7-style model risk management 
 > Research and portfolio project. Not a production risk system, not a regulatory submission,
 > not investment or credit advice. No real customer data is used.
 
-**Status:** M0 (data platform), M4 (market risk), M5 (counterparty risk), M6 (ALM, IRRBB, liquidity) and M7 (SVB case study, bank early-warning model) complete. See [docs/ROADMAP.md](docs/ROADMAP.md) and the full
+**Status:** M0 (data platform), M4 (market risk), M5 (counterparty risk), M6 (ALM, IRRBB, liquidity) and M7 (SVB case study, bank early-warning model) complete; M8 stress testing stage 1 (top-down) complete. See [docs/ROADMAP.md](docs/ROADMAP.md) and the full
 [plan](docs/PLAN.md).
 
 ## Quick start
@@ -73,6 +73,20 @@ to the 2025-12-31 Treasury curve.
 - Report: [docs/results/m5-counterparty-risk.md](docs/results/m5-counterparty-risk.md) (`make report-m5`).
 
 ![Exposure profiles: gross, netted and collateralised](docs/results/figures/m5_exposure_profiles.png)
+
+## M8 highlights (stage 1, top-down)
+
+The Fed's 2026 scenarios drive charge-off satellites and a nine-quarter CET1 projection for the 20
+largest US banks.
+
+- Severely adverse nine-quarter loss rates: cards 18.5%, C&I 5.4%, CRE 3.4%, residential 2.8%.
+- No large bank breaches 4.5% CET1. Capital One is weakest (8.8% minimum); the engine omits
+  trading, operational and fee-income losses, so declines are understated.
+- 2008 back-test: the satellites recover about 85% of card losses but only 15% of residential
+  mortgage losses when fitted on pre-2007 data.
+- Report: [docs/results/m8-stress-testing.md](docs/results/m8-stress-testing.md) (`make report-m8`).
+
+![Projected CET1 ratio for the 20 largest banks, 2026 severely adverse scenario](docs/results/figures/m8_cet1_paths.png)
 
 ## M6 highlights
 

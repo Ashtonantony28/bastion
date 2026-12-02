@@ -61,3 +61,14 @@ models:
           - accepted_values:
               arguments:
                 values: ["return", "level"]
+  - name: charge_off_quarterly
+    description: Annualised net charge-off rates by loan portfolio, all US banks (M8 satellite targets).
+    columns:
+      - name: quarter_end
+        tests: [not_null]
+      - name: portfolio
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["all_loans", "c_and_i", "cre", "credit_card", "other_consumer", "residential"]
