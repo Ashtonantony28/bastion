@@ -19,6 +19,11 @@
     "sha256": "1f5eaf37d77d8acf196b4eadc942fa3ef5a423abe0aca32b35e359d86cde1530",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20221231"
   },
+  "fdic/alm/all_banks_20251231.csv": {
+    "bytes": 1592001,
+    "sha256": "159e3e1056eb1aa5e91f1c7baef2d866731d0052a10ed56058bfa5207fa08540",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20251231"
+  },
   "fdic/alm/case_study.csv": {
     "bytes": 105059,
     "sha256": "66e2719345f934d0ce55e5b01e4200d40d1acb6cf7e7caec9f3511eba04176e8",
@@ -409,14 +414,19 @@
     "sha256": "04d855419f84f01cb36253822dbd413a904c576d172f695bd3ffab5f43b8f456",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20231231"
   },
+  "fdic/financials/all_banks_20251231.csv": {
+    "bytes": 1413337,
+    "sha256": "9bd6fa1466df67b2e8d468a67722dbdaffd9cbd9593ffc5e990cfda2c27e8a5d",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20251231"
+  },
   "fdic/financials/case_study.csv": {
     "bytes": 86772,
     "sha256": "1af07b4d0fd88945429c08b8172f2e2db4749d19079e085d7003dcf340f31590",
     "url": "https://api.fdic.gov/banks/financials?CERT:(588 OR 983 OR 2270 OR 6560 OR 6672 OR 17534 OR 24045 OR 24735 OR 57053 OR 57512 OR 57957 OR 59017) AND REPDTE:[20191231 TO 20231231]"
   },
   "fdic/institutions.csv": {
-    "bytes": 3010386,
-    "sha256": "af243bee4aae4f95d1fe6f6fd4f9ca71887e91017634f56fb4b6018dd996ce26",
+    "bytes": 3010720,
+    "sha256": "e9a163eb2a14aa29089d0e504f4df806f4ed483215b1af536ef33aae3323075a",
     "url": "https://api.fdic.gov/banks/institutions"
   },
   "fed_scenarios/2025/baseline_domestic.csv": {
@@ -454,6 +464,31 @@
     "sha256": "7a769b84fd5233d9cbdda123b484354a3b61e0dfbd6e00719c19b03a6c83bfb2",
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y&cosd=1990-01-01&coed=2025-12-31"
   },
+  "fred/CORALACBS.csv": {
+    "bytes": 2331,
+    "sha256": "2bc646d701a0129661e8eac3c151fd060d7bba3727e7245756754cf07016b9c0",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CORALACBS&cosd=1990-01-01&coed=2025-12-31"
+  },
+  "fred/CORBLACBS.csv": {
+    "bytes": 2331,
+    "sha256": "e6d2bd1687680794d401acc86636f96aee92e457d186ddf9b03d23b2f14f796c",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CORBLACBS&cosd=1990-01-01&coed=2025-12-31"
+  },
+  "fred/CORCCACBS.csv": {
+    "bytes": 2335,
+    "sha256": "e25578cbd49cc16e5a03c3f4699f54abb1b1403f11a6a2e895df9087601a3d97",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CORCCACBS&cosd=1990-01-01&coed=2025-12-31"
+  },
+  "fred/CORCREXFACBS.csv": {
+    "bytes": 2279,
+    "sha256": "49165f11dbc4e8d59e68e16f7af1a093cabd2c8928881b0f9b0912653a8bb6fe",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CORCREXFACBS&cosd=1990-01-01&coed=2025-12-31"
+  },
+  "fred/COROCLACBS.csv": {
+    "bytes": 2332,
+    "sha256": "4633cf62c02e024a409cae23922727a0e287f1980fbc2604bd6fb3e082a44c5a",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=COROCLACBS&cosd=1990-01-01&coed=2025-12-31"
+  },
   "fred/CORSFRMACBS.csv": {
     "bytes": 2285,
     "sha256": "3bb5fb5d2a4ca51f171f7a39077551102bfc7336cdcf9e41881cdf35cb24bda0",
@@ -466,7 +501,7 @@
   },
   "fred/CSUSHPINSA.csv": {
     "bytes": 8116,
-    "sha256": "7a0449ee24199b6c74187a1500a8e160f81334bf707ddf15eabd20e9f0d37312",
+    "sha256": "aa838f0a3a6ade31263eb5d1e55fb14954ff386fb71f848a03e9f7cdaf0c8c53",
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CSUSHPINSA&cosd=1990-01-01&coed=2025-12-31"
   },
   "fred/DEXCAUS.csv": {
@@ -506,12 +541,12 @@
   },
   "fred/DRCCLACBS.csv": {
     "bytes": 2267,
-    "sha256": "35a6157d4f0ccd2eb9a4312d038bad9ec0886a28328eac2185136a8881ed62e4",
+    "sha256": "b0d949503d6a366737a8abeb09fd7f3bc46e714ea95f6d1dd1e3000232b051f3",
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRCCLACBS&cosd=1990-01-01&coed=2025-12-31"
   },
   "fred/DRSFRMACBS.csv": {
     "bytes": 2281,
-    "sha256": "be8384548e8a6b00c8bb400a4e48a94b49e6d45c978fd25b1be1532e7724e4f9",
+    "sha256": "430ca8b99c4c78eb4fad8292bc8b935c52cf9b0a48be9c46c1a1d4ec0e9e9b30",
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRSFRMACBS&cosd=1990-01-01&coed=2025-12-31"
   },
   "fred/FEDFUNDS.csv": {

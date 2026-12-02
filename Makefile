@@ -1,5 +1,5 @@
 # Report targets regenerate every number in docs/results from the lakehouse ($BASTION_DATA).
-.PHONY: test ci-build report-m6 report-m7 report-svb report-ews report-m4 report-m5
+.PHONY: test ci-build report-m6 report-m7 report-svb report-ews report-m4 report-m5 report-m8
 
 test:
 	pytest -q && bastion fixtures --check
@@ -24,3 +24,6 @@ report-m4:
 
 report-m5:
 	bastion report ccr
+
+report-m8:
+	bastion report stress

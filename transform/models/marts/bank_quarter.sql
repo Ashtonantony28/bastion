@@ -12,6 +12,7 @@ select
     f.rbct1j, f.rwajt, f.netinc,
     f.bro, f.coredep, f.voliab, f.nclnls, f.p3asset, f.p9asset, f.naasset, f.ntlnls,
     f.lnre, f.lnci, f.lncon, f.intinc, f.eintexp, f.nonii, f.nonix, f.elnatr,
+    f.lnreres, f.lncrcd, f.idt1cer,
     f.depuna / nullif(f.dep, 0) as uninsured_deposit_share,
     f.schf - f.scha as htm_unrealized_gain_k,
     f.scaf - f.scaa as afs_unrealized_gain_k,

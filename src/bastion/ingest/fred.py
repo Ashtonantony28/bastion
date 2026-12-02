@@ -30,6 +30,12 @@ SERIES: dict[str, str] = {
     "DRSFRMACBS": "Delinquency rate on single-family residential mortgages, all banks, %, quarterly SA",
     "CORSFRMACBS": "Charge-off rate on single-family residential mortgages, all banks, %, quarterly SA",
     "DRCCLACBS": "Delinquency rate on credit card loans, all banks, %, quarterly SA",
+    # stress-test satellite targets (M8): annualised net charge-off rates, all banks, quarterly SA
+    "CORALACBS": "Charge-off rate on all loans, all banks, %, quarterly SA",
+    "CORBLACBS": "Charge-off rate on business (C&I) loans, all banks, %, quarterly SA",
+    "CORCREXFACBS": "Charge-off rate on commercial real estate loans ex farmland, all banks, %, quarterly SA",
+    "CORCCACBS": "Charge-off rate on credit card loans, all banks, %, quarterly SA",
+    "COROCLACBS": "Charge-off rate on other consumer loans, all banks, %, quarterly SA",
     # market-risk factors (M4)
     "DEXUSEU": "USD per EUR, noon buying rate, daily",
     "DEXUSUK": "USD per GBP, noon buying rate, daily",
