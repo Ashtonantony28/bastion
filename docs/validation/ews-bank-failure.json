@@ -1,0 +1,10 @@
+{
+  "code_hash": "123edbc7cbd0e7ee9ed5e5f9bddea7df4c78a633558707d918478831a32a6916",
+  "fails": 1,
+  "model_id": "ews-bank-failure",
+  "next_review": "2027-12-08",
+  "rating": "flagged for review",
+  "result_hash": "0c6507b08c3665cdc01ca83caf9c966c5e0a96f14679af4cd61e465b12808672",
+  "validated_on": "2026-12-08",
+  "warns": 2
+}

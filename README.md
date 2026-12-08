@@ -8,7 +8,7 @@ analytics, a CCAR-style stress test, and an SR 11-7-style model risk management 
 > Research and portfolio project. Not a production risk system, not a regulatory submission,
 > not investment or credit advice. No real customer data is used.
 
-**Status:** M0 (data platform), M4 (market risk), M5 (counterparty risk), M6 (ALM, IRRBB, liquidity) and M7 (SVB case study, bank early-warning model) complete; M8 stress testing stage 1 (top-down) complete. See [docs/ROADMAP.md](docs/ROADMAP.md) and the full
+**Status:** M0 (data platform), M4 (market risk), M5 (counterparty risk), M6 (ALM, IRRBB, liquidity) and M7 (SVB case study, bank early-warning model) complete; M8 stress testing stage 1 (top-down) complete; M11 model validation stage 1 complete for those five models. See [docs/ROADMAP.md](docs/ROADMAP.md) and the full
 [plan](docs/PLAN.md).
 
 ## Quick start
@@ -73,6 +73,18 @@ to the 2025-12-31 Treasury curve.
 - Report: [docs/results/m5-counterparty-risk.md](docs/results/m5-counterparty-risk.md) (`make report-m5`).
 
 ![Exposure profiles: gross, netted and collateralised](docs/results/figures/m5_exposure_profiles.png)
+
+## M11 highlights (stage 1)
+
+Every model built so far has an inventory card and a validation report generated from code
+([docs/validation](docs/validation/README.md), `make validate-all`). CI fails if a model lacks a
+current report.
+
+- Satisfactory: counterparty exposure and VaR. IRRBB is satisfactory with one finding: it
+  overstates 2022 fair-value losses by 3.8pp in aggregate.
+- Flagged for review: the early-warning model and the stress satellites. Since 2019,
+  unrealised losses relative to capital have shifted far outside the training range (CSI 2.2).
+  The satellites miss 2008 residential and C&I losses by more than 60%.
 
 ## M8 highlights (stage 1, top-down)
 

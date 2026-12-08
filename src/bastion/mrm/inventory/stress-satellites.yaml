@@ -1,0 +1,23 @@
+id: stress-satellites
+name: Stress-test charge-off satellites and capital projection (top-down)
+pillar: stress
+tier: 1
+owner: Bastion risk analytics
+purpose: >-
+  Project portfolio net charge-off rates under Fed supervisory scenarios and run a nine-quarter
+  CET1 projection and reverse stress test for large US banks.
+use: scenario loss rates and capital paths until loan-level credit models (M3) replace the loss input
+champion: AR(1) satellites with sign-constrained Fed scenario drivers
+challenger: static unemployment-only regression
+source_files: [src/bastion/stress/drivers.py, src/bastion/stress/satellite.py, src/bastion/stress/projection.py, src/bastion/stress/reverse.py, transform/models/marts/charge_off_quarterly.sql]
+inputs: [charge_off_quarterly, scenario_paths, bank_quarter, alm_position]
+outputs: [docs/results/m8-stress-testing.md]
+adr: ["0009"]
+review_cycle_days: 365
+limitations:
+  - National aggregate charge-off rates scaled by a bank multiplier, not loan-level losses.
+  - No trading, counterparty or operational losses; fee income and RWA held flat; no dividends.
+  - Residential losses badly underpredicted when fitted without a house-price collapse in sample.
+compensating_controls:
+  - Results labelled top-down; stage 2 (M3 losses) must repeat the 2008 back-test.
+  - Reverse stress test reported alongside the scenario result.

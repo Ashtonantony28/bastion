@@ -34,7 +34,7 @@ bastion = "bastion.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-bastion = ["ingest/pins.json"]
+bastion = ["ingest/pins.json", "mrm/inventory/*.yaml", "market/portfolios/*.yaml"]
 
 [tool.ruff]
 line-length = 100

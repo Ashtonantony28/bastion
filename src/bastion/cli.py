@@ -90,6 +90,46 @@ def _cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_validate(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from bastion.mrm import inventory, report
+    from bastion.mrm.validators import VALIDATORS
+
+    entries = inventory.load()
+    chosen = [e for e in entries if args.model in ("all", e.id)]
+    if not chosen:
+        print(f"unknown model {args.model}; inventory: {', '.join(e.id for e in entries)}")
+        return 2
+    for e in chosen:
+        if e.id not in VALIDATORS:
+            print(f"{e.id}: no validator registered")
+            return 1
+        v = VALIDATORS[e.id](e)
+        md, _ = report.write(v, date.fromisoformat(args.date) if args.date else date.today())
+        print(f"wrote {md} ({v.rating})")
+    report.write_index(entries)
+    return 0
+
+
+def _cmd_mrm(args: argparse.Namespace) -> int:
+    from datetime import date
+
+    from bastion.mrm import inventory, report
+    from bastion.mrm.validators import VALIDATORS
+
+    entries = inventory.load()
+    missing = [e.id for e in entries if e.id not in VALIDATORS]
+    probs = report.currency_problems(entries, date.today()) + [
+        f"{m}: no validator registered" for m in missing
+    ]
+    for p in probs:
+        print("FAIL", p)
+    if not probs:
+        print(f"all {len(entries)} inventory models have current validation reports")
+    return 1 if probs else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="bastion")
@@ -120,6 +160,15 @@ def main(argv: list[str] | None = None) -> int:
         help="m7 = ews then svb (svb cites ews)",
     )
     pr.set_defaults(func=_cmd_report)
+
+    pv = sub.add_parser("validate", help="run model validation and write docs/validation reports")
+    pv.add_argument("model", help="inventory model id, or 'all'")
+    pv.add_argument("--date", default="", help="validation date YYYY-MM-DD (default today)")
+    pv.set_defaults(func=_cmd_validate)
+
+    pm = sub.add_parser("mrm", help="model risk management checks")
+    pm.add_argument("action", choices=["check"], help="check: every model has a current report")
+    pm.set_defaults(func=_cmd_mrm)
 
     args = p.parse_args(argv)
     return int(args.func(args))

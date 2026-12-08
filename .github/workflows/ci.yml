@@ -24,6 +24,8 @@ jobs:
         run: mypy src
       - name: Fixtures are current
         run: bastion fixtures --check
+      - name: Every model has a current validation report (M11)
+        run: bastion mrm check
       - name: Unit tests (no network)
         run: pytest -q
       - name: dbt build over fixtures
