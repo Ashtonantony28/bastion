@@ -496,7 +496,60 @@ def validate_stress(entry: ModelEntry) -> Validation:
     return v
 
 
+# --------------------------------------------------------------------------- desk VaR
+DESK_MIN_FORECASTS = (250, 50)
+DESK_RECON_USDT = (1e-4, 1e-2)
+
+
+def validate_desk(entry: ModelEntry) -> Validation:
+    from bastion.market import desk
+    from bastion.reports.desk import latest_log
+
+    v = Validation(entry)
+    p = latest_log()
+    if p is None:
+        v.add("data quality", "Tickforge paper log available", "none", "a verified run", "FAIL")
+        return v
+    try:
+        log = desk.read_log(p)
+        s = desk.summarise(log)
+    except desk.ContractError as exc:
+        v.add(
+            "data quality",
+            "log satisfies tickforge-paper-log/1",
+            str(exc),
+            "no contract error",
+            "FAIL",
+        )
+        return v
+    v.add("data quality", "log satisfies tickforge-paper-log/1 (hash chain, fields, replayed position)",
+          f"{s['events']:,} events, hash {s['last_hash'][:12]}", "no contract error", "PASS")  # fmt: skip
+    r = s["reconciliation_max_abs_usdt"]
+    v.add("data quality", "replayed equity vs desk marks, max abs (USDT)", f"{r:.1e}",
+          f"<= {DESK_RECON_USDT[0]:g} / {DESK_RECON_USDT[1]:g}", grade(r, *DESK_RECON_USDT, False))  # fmt: skip
+    bt = s["backtest"]
+    n = bt["observations"]
+    v.add("outcome analysis", "one-minute VaR forecasts in the back-test", f"{n}",
+          f">= {DESK_MIN_FORECASTS[0]} / {DESK_MIN_FORECASTS[1]}", grade(n, *DESK_MIN_FORECASTS))  # fmt: skip
+    if "kupiec_p" in bt:
+        v.add("outcome analysis", "Kupiec POF, 99% VaR", f"{bt['exceptions']} exceptions, p {_p(bt['kupiec_p'])}",
+              f"p >= {P_WARN} / {P_FAIL}", grade(bt["kupiec_p"], P_WARN, P_FAIL))  # fmt: skip
+        v.add("outcome analysis", "Christoffersen conditional coverage", _p(bt["christoffersen_cc_p"]),
+              f"p >= {P_WARN} / {P_FAIL}", grade(bt["christoffersen_cc_p"], P_WARN, P_FAIL))  # fmt: skip
+    v.add("benchmarking", "challenger exceptions (inventory-only VaR)",
+          f"{bt['exceptions_inventory_var']} vs champion {bt['exceptions']}", "info", "INFO")  # fmt: skip
+    v.add("benchmarking", "challenger exceptions (opening-position VaR)",
+          f"{bt['exceptions_opening_position_var']} vs champion {bt['exceptions']}", "info", "INFO")  # fmt: skip
+    v.add("outcome analysis", "desk limit breaches in the run", f"{s['limit_breaches']} of {len(s['limits'])}",
+          "0 / 1", grade(s["limit_breaches"], 0, 1, False))  # fmt: skip
+    v.notes.append(
+        f"Run {p.parent.name}: {s['start'][:16]} to {s['end'][:16]} UTC, {s['fills']:,} fills."
+    )
+    return v
+
+
 VALIDATORS: dict[str, Callable[[ModelEntry], Validation]] = {
+    "desk-var": validate_desk,
     "ews-bank-failure": validate_ews,
     "market-var": validate_var,
     "ccr-exposure": validate_ccr,

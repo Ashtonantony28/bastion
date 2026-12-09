@@ -1,10 +1,76 @@
 {
+  "checks": [
+    {
+      "category": "data quality",
+      "name": "banks in fair-value backtest, 2012->2013",
+      "note": "",
+      "status": "PASS",
+      "threshold": ">= 1,000 / 300",
+      "value": "1,347"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "correlation predicted vs reported fair-value change, 2012->2013",
+      "note": "",
+      "status": "PASS",
+      "threshold": ">= 0.50 / 0.30",
+      "value": "0.68"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "aggregate predicted minus observed, 2012->2013",
+      "note": "",
+      "status": "PASS",
+      "threshold": "abs err <= 3pp / 5pp",
+      "value": "-1.9pp"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger (contractual midpoints) correlation, 2012->2013",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info",
+      "value": "0.59 vs champion 0.68"
+    },
+    {
+      "category": "data quality",
+      "name": "banks in fair-value backtest, 2021->2022",
+      "note": "",
+      "status": "PASS",
+      "threshold": ">= 1,000 / 300",
+      "value": "1,523"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "correlation predicted vs reported fair-value change, 2021->2022",
+      "note": "",
+      "status": "PASS",
+      "threshold": ">= 0.50 / 0.30",
+      "value": "0.61"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "aggregate predicted minus observed, 2021->2022",
+      "note": "",
+      "status": "WARN",
+      "threshold": "abs err <= 3pp / 5pp",
+      "value": "-3.8pp"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger (contractual midpoints) correlation, 2021->2022",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info",
+      "value": "0.66 vs champion 0.61"
+    }
+  ],
   "code_hash": "7dbb410d599ef3a3d67251d488e51749afe39c68db7edcfd9638f06bf8e71901",
   "fails": 0,
   "model_id": "alm-irrbb",
-  "next_review": "2027-12-08",
+  "next_review": "2027-12-09",
   "rating": "satisfactory with findings",
   "result_hash": "74112d1d03937f9f8f48733e9e1913b805947e3884438d61fb7ea11787e090de",
-  "validated_on": "2026-12-08",
+  "validated_on": "2026-12-09",
   "warns": 1
 }

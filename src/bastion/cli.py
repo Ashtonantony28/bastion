@@ -6,6 +6,7 @@ import argparse
 import logging
 import os
 import sys
+from pathlib import Path
 
 from bastion import paths
 
@@ -69,8 +70,11 @@ def _cmd_build(args: argparse.Namespace) -> int:
 
 
 def _cmd_report(args: argparse.Namespace) -> int:
-    from bastion.reports import alm, ccr, ews, market, stress, svb
+    from bastion.reports import alm, ccr, desk, ews, market, stress, svb
 
+    if args.name == "desk":
+        print("wrote", desk.build(Path(args.log) if args.log else None))
+        return 0
     if args.name == "alm":
         print("wrote", alm.build())
         return 0
@@ -130,6 +134,31 @@ def _cmd_mrm(args: argparse.Namespace) -> int:
     return 1 if probs else 0
 
 
+def _cmd_serve(args: argparse.Namespace) -> int:
+    import uvicorn
+
+    uvicorn.run("bastion.api.app:app", host=args.host, port=args.port)
+    return 0
+
+
+def _cmd_dashboard(args: argparse.Namespace) -> int:
+    from bastion.api import dashboard
+
+    if args.action == "refresh":
+        print(f"wrote {dashboard.refresh()}")
+    else:
+        print(f"wrote {dashboard.build()}")
+    return 0
+
+
+def _cmd_cro_pack(args: argparse.Namespace) -> int:
+    from bastion.api import cro_pack
+
+    for p in cro_pack.build(pdf=args.pdf):
+        print(f"wrote {p}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="bastion")
@@ -156,9 +185,10 @@ def main(argv: list[str] | None = None) -> int:
     pr = sub.add_parser("report", help="regenerate a results document under docs/results")
     pr.add_argument(
         "name",
-        choices=["svb", "ews", "m7", "alm", "market", "ccr", "stress"],
-        help="m7 = ews then svb (svb cites ews)",
+        choices=["svb", "ews", "m7", "alm", "market", "ccr", "stress", "desk"],
+        help="m7 = ews then svb (svb cites ews); desk = Tickforge paper log",
     )
+    pr.add_argument("--log", default="", help="desk: Tickforge paper.log (default: newest)")
     pr.set_defaults(func=_cmd_report)
 
     pv = sub.add_parser("validate", help="run model validation and write docs/validation reports")
@@ -169,6 +199,23 @@ def main(argv: list[str] | None = None) -> int:
     pm = sub.add_parser("mrm", help="model risk management checks")
     pm.add_argument("action", choices=["check"], help="check: every model has a current report")
     pm.set_defaults(func=_cmd_mrm)
+
+    ps = sub.add_parser("serve", help="run the risk API (OpenAPI docs at /docs)")
+    ps.add_argument("--host", default="127.0.0.1")
+    ps.add_argument("--port", type=int, default=8000)
+    ps.set_defaults(func=_cmd_serve)
+
+    pd_ = sub.add_parser("dashboard", help="risk dashboard")
+    pd_.add_argument(
+        "action",
+        choices=["refresh", "build"],
+        help="refresh: recompute docs/dashboard/data.json from the dev lakehouse; build: render site/",
+    )
+    pd_.set_defaults(func=_cmd_dashboard)
+
+    pc = sub.add_parser("cro-pack", help="write the CRO pack under docs/cro-pack")
+    pc.add_argument("--pdf", action="store_true", help="also print a PDF with headless Chrome")
+    pc.set_defaults(func=_cmd_cro_pack)
 
     args = p.parse_args(argv)
     return int(args.func(args))

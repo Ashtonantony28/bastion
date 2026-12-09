@@ -73,7 +73,7 @@ def write(v: Validation, validated_on: date) -> tuple[Path, Path]:
     e = v.entry
     df = v.frame()
     code_hash = e.code_hash()
-    meta: dict[str, str | int] = {
+    meta: dict[str, object] = {
         "model_id": e.id,
         "validated_on": validated_on.isoformat(),
         "next_review": (validated_on + timedelta(days=e.review_cycle_days)).isoformat(),
@@ -82,6 +82,7 @@ def write(v: Validation, validated_on: date) -> tuple[Path, Path]:
         "rating": v.rating,
         "fails": int((df["status"] == "FAIL").sum()),
         "warns": int((df["status"] == "WARN").sum()),
+        "checks": df.to_dict(orient="records"),  # type: ignore[dict-item]
     }
     jp = VALIDATION_DIR / f"{e.id}.json"
     jp.write_text(json.dumps(meta, indent=2, sort_keys=True) + "\n")

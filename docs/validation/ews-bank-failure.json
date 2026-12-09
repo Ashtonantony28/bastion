@@ -1,10 +1,100 @@
 {
+  "checks": [
+    {
+      "category": "data quality",
+      "name": "max missing share of any feature (2006-2019)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 20% / 40%",
+      "value": "11.5%"
+    },
+    {
+      "category": "data quality",
+      "name": "failure labels in training window",
+      "note": "",
+      "status": "PASS",
+      "threshold": ">= 100 / 30",
+      "value": "2145"
+    },
+    {
+      "category": "discrimination",
+      "name": "out-of-time AUC, logit, 2010-12 (crisis tail)",
+      "note": "855 failures in test",
+      "status": "PASS",
+      "threshold": ">= 0.80 / 0.70",
+      "value": "0.985 (in-sample 0.983)"
+    },
+    {
+      "category": "discrimination",
+      "name": "out-of-time AUC, logit, 2022-12-31 filings",
+      "note": "5 failures in test",
+      "status": "PASS",
+      "threshold": ">= 0.80 / 0.70",
+      "value": "0.869 (in-sample 0.989)"
+    },
+    {
+      "category": "discrimination",
+      "name": "in-sample minus out-of-time AUC (crisis)",
+      "note": "overfitting check",
+      "status": "PASS",
+      "threshold": "<= 0.05 / 0.10",
+      "value": "-0.003"
+    },
+    {
+      "category": "calibration",
+      "name": "Hosmer-Lemeshow, logit scores read as probabilities (crisis test)",
+      "note": "expected: balanced class weights inflate scores; use is ranking only",
+      "status": "WARN",
+      "threshold": "p >= 0.05",
+      "value": "H = 15,621, p = 0"
+    },
+    {
+      "category": "calibration",
+      "name": "mean score vs observed failure rate (crisis test)",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info",
+      "value": "9.20% vs 0.94%"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger (monotone LightGBM) OOT AUC minus champion (crisis)",
+      "note": "a much better challenger suggests the champion misses structure",
+      "status": "PASS",
+      "threshold": "<= +0.03 / +0.06",
+      "value": "+0.007"
+    },
+    {
+      "category": "stability",
+      "name": "score PSI, 2006-2019 vs 2025-12-31",
+      "note": "",
+      "status": "WARN",
+      "threshold": "<= 0.1 / 0.25",
+      "value": "0.124"
+    },
+    {
+      "category": "stability",
+      "name": "largest feature CSI",
+      "note": "",
+      "status": "FAIL",
+      "threshold": "<= 0.1 / 0.25",
+      "value": "unrealized_gain_to_tier1 2.218"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "median risk percentile of banks failing within 4q of 2022-12-31",
+      "note": "5 banks",
+      "status": "PASS",
+      "threshold": ">= 90% / 70%",
+      "value": "92%"
+    }
+  ],
   "code_hash": "123edbc7cbd0e7ee9ed5e5f9bddea7df4c78a633558707d918478831a32a6916",
   "fails": 1,
   "model_id": "ews-bank-failure",
-  "next_review": "2027-12-08",
+  "next_review": "2027-12-09",
   "rating": "flagged for review",
-  "result_hash": "0c6507b08c3665cdc01ca83caf9c966c5e0a96f14679af4cd61e465b12808672",
-  "validated_on": "2026-12-08",
+  "result_hash": "7645b11af812853b80ea2efab2707c4e4db273b98f09aaaa9475dfa3d74922e6",
+  "validated_on": "2026-12-09",
   "warns": 2
 }

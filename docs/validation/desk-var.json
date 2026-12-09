@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "category": "data quality",
+      "name": "log satisfies tickforge-paper-log/1 (hash chain, fields, replayed position)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "no contract error",
+      "value": "16,802 events, hash 6d02b565bcd8"
+    },
+    {
+      "category": "data quality",
+      "name": "replayed equity vs desk marks, max abs (USDT)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 0.0001 / 0.01",
+      "value": "5.0e-07"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "one-minute VaR forecasts in the back-test",
+      "note": "",
+      "status": "FAIL",
+      "threshold": ">= 250 / 50",
+      "value": "49"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "Kupiec POF, 99% VaR",
+      "note": "",
+      "status": "PASS",
+      "threshold": "p >= 0.05 / 0.01",
+      "value": "2 exceptions, p 0.103"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "Christoffersen conditional coverage",
+      "note": "",
+      "status": "PASS",
+      "threshold": "p >= 0.05 / 0.01",
+      "value": "0.243"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger exceptions (inventory-only VaR)",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info",
+      "value": "12 vs champion 2"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger exceptions (opening-position VaR)",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info",
+      "value": "43 vs champion 2"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "desk limit breaches in the run",
+      "note": "",
+      "status": "PASS",
+      "threshold": "0 / 1",
+      "value": "0 of 4"
+    }
+  ],
+  "code_hash": "2920e284a7459a9cd6d97266c4bfe38eea4d494ba3321bbb8e83b706c5c39afd",
+  "fails": 1,
+  "model_id": "desk-var",
+  "next_review": "2027-06-07",
+  "rating": "flagged for review",
+  "result_hash": "3183ab94bd41007464c3101b734c69e12a869ecbb4ee56f352b9d7223f7071d5",
+  "validated_on": "2026-12-09",
+  "warns": 0
+}
