@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "category": "conceptual soundness",
+      "name": "swap pricer vs QuantLib, max abs diff per unit notional (3 swaps)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 1e-8 / 1e-6",
+      "value": "1.3e-15"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Monte Carlo discounted EE vs analytic Jamshidian, max abs z",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 3 / 4",
+      "value": "0.76"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "CVA Monte Carlo vs semi-analytic, abs z",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 3 / 4",
+      "value": "0.23"
+    },
+    {
+      "category": "benchmarking",
+      "name": "SA-CCR vs BCBS 279 Example 1 EAD (569)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "within 1 / 5",
+      "value": "569.5"
+    },
+    {
+      "category": "sensitivity",
+      "name": "netted CVA at sigma x0.75 / x1 / x1.25 ($m), must rise with vol",
+      "note": "",
+      "status": "PASS",
+      "threshold": "increasing",
+      "value": "1.37 / 1.50 / 1.64"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "fitted mean reversion a",
+      "note": "a at its lower bound means the fit wants no mean reversion",
+      "status": "PASS",
+      "threshold": "> 0.001 (not at bound)",
+      "value": "0.0092"
+    }
+  ],
+  "code_hash": "fe9c021dcac0588c0c606473d43f4050aedb1ca572f9dd337fd17baf1ef16da8",
+  "fails": 0,
+  "model_id": "ccr-exposure",
+  "next_review": "2027-12-09",
+  "rating": "satisfactory",
+  "result_hash": "2c20881bd80b8aa0e3d82e8e275bbf541323b6d917344f1ab73ebb3c0638d54a",
+  "validated_on": "2026-12-09",
+  "warns": 0
+}

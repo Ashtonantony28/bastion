@@ -1,0 +1,23 @@
+id: desk-var
+name: Tickforge desk one-minute VaR and limit monitoring
+pillar: market
+tier: 2
+owner: Bastion risk analytics
+purpose: >-
+  Independent one-minute 99% VaR, P&L attribution and limit monitoring for the Tickforge paper
+  BTCUSDT market-making desk, computed from its hash-chained decision log.
+use: desk limit monitoring in the dashboard and CRO pack; challenge to the desk's own risk view
+champion: max of inventory VaR (trailing 30 one-minute mid-return quantile x max(opening, trailing mean intra-minute peak inventory)) and desk-P&L VaR (trailing realised P&L quantile), normal floors
+challenger: inventory-only VaR; opening-position VaR
+source_files: [src/bastion/market/desk.py]
+inputs: [Tickforge paper.log (tickforge-paper-log/1)]
+outputs: [docs/results/m12-desk.md]
+adr: ["0012"]
+review_cycle_days: 180
+limitations:
+  - Paper fills from Tickforge's L2 queue model, not a venue; no fees by default.
+  - Short runs give few forecasts, so 99% back-tests have little power.
+  - One-minute horizon only; no overnight or liquidation-horizon risk.
+compensating_controls:
+  - Position, notional and drawdown limits are checked directly, independent of the VaR model.
+  - Every run is hash-verified and reconciled to the desk's own marks before use.

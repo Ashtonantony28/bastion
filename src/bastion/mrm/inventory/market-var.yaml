@@ -1,0 +1,23 @@
+id: market-var
+name: Trading-book VaR and Expected Shortfall
+pillar: market
+tier: 1
+owner: Bastion risk analytics
+purpose: >-
+  One-day 99% VaR and 97.5% ES of the synthetic multi-asset trading book by full revaluation,
+  with stressed VaR on 2008-09.
+use: daily risk limit and capital-style measure for the trading book
+champion: filtered historical simulation (EWMA lambda 0.94, 500 days)
+challenger: plain historical simulation (500 days); delta-normal and Student-t Monte Carlo as benchmarks
+source_files: [src/bastion/market/var.py, src/bastion/market/portfolio.py, src/bastion/market/backtest.py, src/bastion/market/factors.py]
+inputs: [market_factor_daily, treasury_par_curve]
+outputs: [docs/results/m4-market-risk.md]
+adr: ["0005", "0006"]
+review_cycle_days: 365
+limitations:
+  - Hypothetical P&L only (no actual P&L, carry or intraday trading).
+  - Option vol is the VIX for every strike and expiry (no skew or term structure).
+  - Equity exposures use Ken French industry portfolios as tradeable baskets.
+compensating_controls:
+  - Backtest exceptions are monitored daily against the Basel traffic light.
+  - Stressed VaR is reported next to current VaR.

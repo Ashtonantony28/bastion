@@ -1,0 +1,23 @@
+id: ews-bank-failure
+name: Bank early-warning model (failure within four quarters)
+pillar: ews
+tier: 2
+owner: Bastion risk analytics
+purpose: >-
+  Rank US banks by the probability of FDIC failure within four quarters, from Call Report
+  CAMELS-style ratios plus rate and run features, to prioritise supervisory-style review.
+use: ranking only; scores are not calibrated probabilities (balanced class weights)
+champion: logistic regression on CAMELS + rate/run features (bastion.ews.model)
+challenger: monotone LightGBM on the same features
+source_files: [src/bastion/ews/model.py, transform/models/marts/ews_features.sql]
+inputs: [ews_features]
+outputs: [docs/results/m7-early-warning.md]
+adr: ["0005"]
+review_cycle_days: 365
+limitations:
+  - Failures are rare (a few hundred, concentrated in 2009-2011), so out-of-time tests have few positives.
+  - Self-reported uninsured deposits are only required above $1bn of assets.
+  - Unrealised losses on loans held at amortised cost are not in the Call Report fields used.
+compensating_controls:
+  - Scores are used as ranks; no decision uses the score as a probability.
+  - Rate and run features are carried alongside CAMELS so a credit-only model cannot be used alone.

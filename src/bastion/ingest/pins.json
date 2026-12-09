@@ -16,7 +16,7 @@
   },
   "fdic/alm/all_banks_20221231.csv": {
     "bytes": 1696809,
-    "sha256": "1f5eaf37d77d8acf196b4eadc942fa3ef5a423abe0aca32b35e359d86cde1530",
+    "sha256": "38120627a290fc3fda32c1254ecbb6bf94bcddaabf5bdd3e0f241888c15b110f",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20221231"
   },
   "fdic/alm/all_banks_20251231.csv": {
@@ -30,8 +30,8 @@
     "url": "https://api.fdic.gov/banks/financials?CERT:(588 OR 983 OR 2270 OR 6560 OR 6672 OR 17534 OR 24045 OR 24735 OR 57053 OR 57512 OR 57957 OR 59017) AND REPDTE:[20191231 TO 20231231]"
   },
   "fdic/failures.csv": {
-    "bytes": 428363,
-    "sha256": "04a1d550378a3a158e929a9e2106e08964ebb4a580abf18bc1d5ef31a4c19036",
+    "bytes": 428671,
+    "sha256": "a8f1a50d44d81c85aaf0eb070dc71e827744baeae93492437fc7734e2461d723",
     "url": "https://api.fdic.gov/banks/failures"
   },
   "fdic/financials/all_banks_20050331.csv": {
@@ -391,28 +391,63 @@
   },
   "fdic/financials/all_banks_20221231.csv": {
     "bytes": 1518698,
-    "sha256": "696a0e40a0177fef5b722e0eef7fdb5e4a38a4311eaea76301dc962046df02e8",
+    "sha256": "c0815fc23c392733d8ed38dc99e3f3886ef24518e75855fa927fab32f0f56a57",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20221231"
   },
   "fdic/financials/all_banks_20230331.csv": {
     "bytes": 1491375,
-    "sha256": "6019bc78a443e50d3f8caf77913aff3337dfdccf759a4ae7a364efc1ff560c1d",
+    "sha256": "7bff838bc9ebd7c25ebb469a63d2bb28b050f7b6b8387c076a0aa6cca30f98b3",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20230331"
   },
   "fdic/financials/all_banks_20230630.csv": {
-    "bytes": 1494410,
-    "sha256": "4c70713af09ef0b6693324bcf4459b05c7e04ff66946538eb8eca402942dab67",
+    "bytes": 1494412,
+    "sha256": "c701ca30602c4cd72d59fe95f9183441f2e9f79358cbfb1cb6ebb84c8f88ea39",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20230630"
   },
   "fdic/financials/all_banks_20230930.csv": {
-    "bytes": 1492237,
-    "sha256": "7b1e4a04ad02d53cf21667648b7c2697869340dac8dfbf6a7700fcee1e857026",
+    "bytes": 1492239,
+    "sha256": "1994dce22b33b58c8b620ed9e432aa5a4478e2dc2517e5dd0e303802b7e303c2",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20230930"
   },
   "fdic/financials/all_banks_20231231.csv": {
-    "bytes": 1490966,
-    "sha256": "04d855419f84f01cb36253822dbd413a904c576d172f695bd3ffab5f43b8f456",
+    "bytes": 1490970,
+    "sha256": "efc0836bdb1e5e4c67f36c47086f2758a9d97827b5ee2436fd31028551d12c64",
     "url": "https://api.fdic.gov/banks/financials?REPDTE:20231231"
+  },
+  "fdic/financials/all_banks_20240331.csv": {
+    "bytes": 1467089,
+    "sha256": "bb5d2fc643b12249711a94a92f915aa00cd530aea1fd8c60423b81f69264f034",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20240331"
+  },
+  "fdic/financials/all_banks_20240630.csv": {
+    "bytes": 1467748,
+    "sha256": "6f93d1038cb669c2cc7a2f59306c7770c71897de0dc356af30f1cd64569f958d",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20240630"
+  },
+  "fdic/financials/all_banks_20240930.csv": {
+    "bytes": 1467074,
+    "sha256": "4a3cf8288aabd994ae9a5160dceedf38faa4fd01dbdf76900f95ab64fc772b3d",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20240930"
+  },
+  "fdic/financials/all_banks_20241231.csv": {
+    "bytes": 1461033,
+    "sha256": "ae29f1e5254787695eb2790062633c6a3b5ec5346db0896472535f028c1b3b27",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20241231"
+  },
+  "fdic/financials/all_banks_20250331.csv": {
+    "bytes": 1433406,
+    "sha256": "3ee86bdd0edc4f27e31dea1242d29f6d62fbc30866acfdf7dfc56abfab7a2d06",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20250331"
+  },
+  "fdic/financials/all_banks_20250630.csv": {
+    "bytes": 1430094,
+    "sha256": "aaa4bba3448f7d57dda56858843276b78d654f2b9c7b3bebc1430128e0234127",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20250630"
+  },
+  "fdic/financials/all_banks_20250930.csv": {
+    "bytes": 1421182,
+    "sha256": "7c2935f275c40887ffcc71e920df5c30bf5761d0b8cb6016d13eaa8ac5bf5d1c",
+    "url": "https://api.fdic.gov/banks/financials?REPDTE:20250930"
   },
   "fdic/financials/all_banks_20251231.csv": {
     "bytes": 1413337,
@@ -425,8 +460,8 @@
     "url": "https://api.fdic.gov/banks/financials?CERT:(588 OR 983 OR 2270 OR 6560 OR 6672 OR 17534 OR 24045 OR 24735 OR 57053 OR 57512 OR 57957 OR 59017) AND REPDTE:[20191231 TO 20231231]"
   },
   "fdic/institutions.csv": {
-    "bytes": 3010720,
-    "sha256": "e9a163eb2a14aa29089d0e504f4df806f4ed483215b1af536ef33aae3323075a",
+    "bytes": 3010713,
+    "sha256": "f3d334b9e20d51ea5e8617158e145786a4db061daee9e5062020bcd4fcb9d332",
     "url": "https://api.fdic.gov/banks/institutions"
   },
   "fed_scenarios/2025/baseline_domestic.csv": {
@@ -575,13 +610,13 @@
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=1990-01-01&coed=2025-12-31"
   },
   "french/factors_daily.csv": {
-    "bytes": 795601,
-    "sha256": "94b22a801bc3671b9ce81761812ad5cd154868ca7a219068daa91308a916aca7",
+    "bytes": 795606,
+    "sha256": "8c6166d26e0ee7caea72e30da050f5457a6bb5b352b37c133d7985bed39faf43",
     "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip"
   },
   "french/industry12_vw_daily.csv": {
-    "bytes": 1949799,
-    "sha256": "9d4c59cda57b05276ba39b6df12fddf11f6c406964eff7279f8e0182f29361ce",
+    "bytes": 1949791,
+    "sha256": "10ff8c9294abb82340d219abead52c42374790d19614db1b6685fbf9ec0e4ffb",
     "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_Daily_CSV.zip"
   },
   "treasury/par_curve_2005.csv": {

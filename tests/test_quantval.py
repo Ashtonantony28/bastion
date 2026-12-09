@@ -83,3 +83,29 @@ def test_acerbi_szekely_z2_zero_when_forecast_is_right():
     assert abs(acerbi_szekely_z2(loss, np.full(n, v), np.full(n, es))) < 0.03
     # forecast ES too small by half -> strongly negative
     assert acerbi_szekely_z2(2 * loss, np.full(n, v), np.full(n, es)) < -1.0
+
+
+def test_hosmer_lemeshow_hand_calculation():
+    from quantval import hosmer_lemeshow
+
+    # two groups of 4 (groups=2 -> chi2 with 0 df is degenerate, so use 4 groups of 2)
+    p = np.array([0.1, 0.1, 0.3, 0.3, 0.5, 0.5, 0.9, 0.9])
+    y = np.array([0, 0, 1, 0, 1, 1, 1, 1])
+    h, pv = hosmer_lemeshow(y, p, groups=4)
+    exp = [0.2, 0.6, 1.0, 1.8]
+    obs = [0, 1, 2, 2]
+    n = 2
+    want = sum((o - e) ** 2 / (e * (1 - e / n)) for o, e in zip(obs, exp, strict=True))
+    assert h == pytest.approx(want)
+    from scipy.stats import chi2
+
+    assert pv == pytest.approx(chi2.sf(want, 2))
+
+
+def test_hosmer_lemeshow_well_calibrated_does_not_reject():
+    from quantval import hosmer_lemeshow
+
+    rng = np.random.default_rng(0)
+    p = rng.uniform(0.01, 0.3, 50_000)
+    y = rng.uniform(size=p.size) < p
+    assert hosmer_lemeshow(y, p)[1] > 0.01

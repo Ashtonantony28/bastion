@@ -10,7 +10,7 @@ from quantval.backtest import (
     christoffersen,
     kupiec_pof,
 )
-from quantval.calibration import binomial_test, jeffreys_test
+from quantval.calibration import binomial_test, hosmer_lemeshow, jeffreys_test
 from quantval.stability import psi
 
 __all__ = [
@@ -19,6 +19,7 @@ __all__ = [
     "christoffersen",
     "basel_traffic_light",
     "binomial_test",
+    "hosmer_lemeshow",
     "jeffreys_test",
     "kupiec_pof",
     "psi",

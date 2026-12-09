@@ -1,0 +1,260 @@
+{
+  "checks": [
+    {
+      "category": "data quality",
+      "name": "missing quarterly charge-off observations since 1991",
+      "note": "",
+      "status": "PASS",
+      "threshold": "0 / 4",
+      "value": "0"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "economic signs hold, Residential mortgages",
+      "note": "dropped: ur",
+      "status": "PASS",
+      "threshold": "all signs as expected",
+      "value": "ur_chg4, hpi_yoy"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 back-test relative error, Residential mortgages",
+      "note": "",
+      "status": "FAIL",
+      "threshold": "abs err <= 30% / 60%",
+      "value": "-85% (0.67% vs 4.31%)"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger back-test relative error, Residential mortgages",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (compare champion)",
+      "value": "-89%"
+    },
+    {
+      "category": "sensitivity",
+      "name": "9q loss rises with severity k=0/1/2, Residential mortgages",
+      "note": "",
+      "status": "PASS",
+      "threshold": "non-decreasing",
+      "value": "0.62% / 2.76% / 4.91%"
+    },
+    {
+      "category": "stability",
+      "name": "driver set, fit to 2006 vs fit to 2025, Residential mortgages",
+      "note": "",
+      "status": "WARN",
+      "threshold": "same",
+      "value": "differs: ur"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "economic signs hold, Commercial real estate",
+      "note": "dropped: none",
+      "status": "PASS",
+      "threshold": "all signs as expected",
+      "value": "ur, ur_chg4, cre_yoy"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 back-test relative error, Commercial real estate",
+      "note": "",
+      "status": "WARN",
+      "threshold": "abs err <= 30% / 60%",
+      "value": "-48% (2.13% vs 4.11%)"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger back-test relative error, Commercial real estate",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (compare champion)",
+      "value": "-9%"
+    },
+    {
+      "category": "sensitivity",
+      "name": "9q loss rises with severity k=0/1/2, Commercial real estate",
+      "note": "",
+      "status": "PASS",
+      "threshold": "non-decreasing",
+      "value": "0.63% / 3.41% / 6.19%"
+    },
+    {
+      "category": "stability",
+      "name": "driver set, fit to 2006 vs fit to 2025, Commercial real estate",
+      "note": "",
+      "status": "WARN",
+      "threshold": "same",
+      "value": "differs: cre_yoy"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "economic signs hold, C&I",
+      "note": "dropped: ur",
+      "status": "PASS",
+      "threshold": "all signs as expected",
+      "value": "ur_chg4, bbb_spread, gdp"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 back-test relative error, C&I",
+      "note": "",
+      "status": "FAIL",
+      "threshold": "abs err <= 30% / 60%",
+      "value": "+79% (6.79% vs 3.79%)"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger back-test relative error, C&I",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (compare champion)",
+      "value": "-18%"
+    },
+    {
+      "category": "sensitivity",
+      "name": "9q loss rises with severity k=0/1/2, C&I",
+      "note": "",
+      "status": "PASS",
+      "threshold": "non-decreasing",
+      "value": "1.44% / 5.35% / 9.25%"
+    },
+    {
+      "category": "stability",
+      "name": "driver set, fit to 2006 vs fit to 2025, C&I",
+      "note": "",
+      "status": "WARN",
+      "threshold": "same",
+      "value": "differs: gdp, ur"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "economic signs hold, Credit cards",
+      "note": "dropped: none",
+      "status": "PASS",
+      "threshold": "all signs as expected",
+      "value": "ur, ur_chg4, gdp"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 back-test relative error, Credit cards",
+      "note": "",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%",
+      "value": "-16% (14.80% vs 17.65%)"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger back-test relative error, Credit cards",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (compare champion)",
+      "value": "-43%"
+    },
+    {
+      "category": "sensitivity",
+      "name": "9q loss rises with severity k=0/1/2, Credit cards",
+      "note": "",
+      "status": "PASS",
+      "threshold": "non-decreasing",
+      "value": "10.52% / 18.51% / 26.50%"
+    },
+    {
+      "category": "stability",
+      "name": "driver set, fit to 2006 vs fit to 2025, Credit cards",
+      "note": "",
+      "status": "WARN",
+      "threshold": "same",
+      "value": "differs: ur"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "economic signs hold, Other consumer",
+      "note": "dropped: ur",
+      "status": "PASS",
+      "threshold": "all signs as expected",
+      "value": "ur_chg4, gdp"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 back-test relative error, Other consumer",
+      "note": "",
+      "status": "WARN",
+      "threshold": "abs err <= 30% / 60%",
+      "value": "-39% (3.63% vs 5.99%)"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger back-test relative error, Other consumer",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (compare champion)",
+      "value": "-66%"
+    },
+    {
+      "category": "sensitivity",
+      "name": "9q loss rises with severity k=0/1/2, Other consumer",
+      "note": "",
+      "status": "PASS",
+      "threshold": "non-decreasing",
+      "value": "2.84% / 4.95% / 7.06%"
+    },
+    {
+      "category": "stability",
+      "name": "driver set, fit to 2006 vs fit to 2025, Other consumer",
+      "note": "",
+      "status": "PASS",
+      "threshold": "same",
+      "value": "same"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "economic signs hold, Other loans (all-loan rate)",
+      "note": "dropped: none",
+      "status": "PASS",
+      "threshold": "all signs as expected",
+      "value": "ur, ur_chg4, hpi_yoy, bbb_spread"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 back-test relative error, Other loans (all-loan rate)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%",
+      "value": "-15% (4.11% vs 4.83%)"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger back-test relative error, Other loans (all-loan rate)",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (compare champion)",
+      "value": "-42%"
+    },
+    {
+      "category": "sensitivity",
+      "name": "9q loss rises with severity k=0/1/2, Other loans (all-loan rate)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "non-decreasing",
+      "value": "1.69% / 5.15% / 8.60%"
+    },
+    {
+      "category": "stability",
+      "name": "driver set, fit to 2006 vs fit to 2025, Other loans (all-loan rate)",
+      "note": "",
+      "status": "WARN",
+      "threshold": "same",
+      "value": "differs: ur"
+    }
+  ],
+  "code_hash": "03c503c3cc140feda0ddd56b744be95bc0d2f6cf303bcb16eb758568b640e5e4",
+  "fails": 2,
+  "model_id": "stress-satellites",
+  "next_review": "2027-12-09",
+  "rating": "flagged for review",
+  "result_hash": "a16a5d858c26f3e0fd11275e6754998c6f18c9319be161d413ba6fc25be5c01e",
+  "validated_on": "2026-12-09",
+  "warns": 7
+}

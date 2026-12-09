@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "category": "data quality",
+      "name": "max missing share of any risk factor shock since 2007",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 1% / 5%",
+      "value": "0.00%"
+    },
+    {
+      "category": "data quality",
+      "name": "share of days with no curve move (stale data)",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 2% / 5%",
+      "value": "0.00%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "Kupiec POF, champion FHS, 4,742 days",
+      "note": "",
+      "status": "PASS",
+      "threshold": "p >= 0.05 / 0.01",
+      "value": "35 exceptions, p = 0.057"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "Christoffersen independence, champion FHS",
+      "note": "",
+      "status": "PASS",
+      "threshold": "p >= 0.05 / 0.01",
+      "value": "p = 0.477"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "Basel traffic light, champion, last 250 days",
+      "note": "",
+      "status": "PASS",
+      "threshold": "green / yellow",
+      "value": "2 (green)"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "Acerbi-Szekely Z2 ES test, champion",
+      "note": "",
+      "status": "PASS",
+      "threshold": ">= -0.7 / -1.8",
+      "value": "+0.00"
+    },
+    {
+      "category": "benchmarking",
+      "name": "challenger HS: exceptions / Kupiec p / independence p (4,742 days)",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (champion should beat it)",
+      "value": "73 / 0.001 / 0.000"
+    },
+    {
+      "category": "stability",
+      "name": "worst calendar year exceptions, champion",
+      "note": "",
+      "status": "PASS",
+      "threshold": "<= 6 / 10 (approx. 250 days)",
+      "value": "4 in 2024"
+    }
+  ],
+  "code_hash": "8e767640a206b9e38384111f7bdc8c358b7a79c679cda1d9454712600d5b67f2",
+  "fails": 0,
+  "model_id": "market-var",
+  "next_review": "2027-12-09",
+  "rating": "satisfactory",
+  "result_hash": "30fb29c753e9246b9eeef9e70c7acee2fe54eaa9bfff834f5ee905621af46637",
+  "validated_on": "2026-12-09",
+  "warns": 0
+}
