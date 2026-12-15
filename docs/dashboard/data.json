@@ -1,5 +1,5 @@
 {
-  "generated_on": "2026-12-09",
+  "generated_on": "2026-12-15",
   "filing_date": "2025-12-31",
   "market": {
     "asof": "2025-12-31",
@@ -324,48 +324,54 @@
     "date": "2025-12-31",
     "train_window": [
       "2006-03-31",
-      "2019-12-31"
+      "2024-12-31"
     ],
     "banks": [
       {
         "cert": 8681,
         "name": "Lamont Bank of St. John",
         "score_percentile": 1.0,
+        "pd_4q": 0.8443429642500407,
         "unrealised_gl_to_tier1": -0.23901689708141322,
-        "uninsured_share": 0.0
-      },
-      {
-        "cert": 28480,
-        "name": "Columbia Savings and Loan Association",
-        "score_percentile": 0.9997732940376332,
-        "unrealised_gl_to_tier1": 0.0,
         "uninsured_share": 0.0
       },
       {
         "cert": 57488,
         "name": "Metropolitan Capital Bank & Trust",
-        "score_percentile": 0.9995465880752664,
+        "score_percentile": 0.9997732940376332,
+        "pd_4q": 0.8002252503767355,
         "unrealised_gl_to_tier1": -2.482321684038422,
         "uninsured_share": 0.0
       },
       {
-        "cert": 58590,
-        "name": "Nano Banc",
-        "score_percentile": 0.9993198821128996,
-        "unrealised_gl_to_tier1": -0.010096176850567013,
+        "cert": 28480,
+        "name": "Columbia Savings and Loan Association",
+        "score_percentile": 0.9995465880752664,
+        "pd_4q": 0.374861593721317,
+        "unrealised_gl_to_tier1": 0.0,
         "uninsured_share": 0.0
       },
       {
         "cert": 28722,
         "name": "Kentland Federal Savings and Loan Association",
-        "score_percentile": 0.9990931761505327,
+        "score_percentile": 0.9993198821128996,
+        "pd_4q": 0.3070505200245452,
         "unrealised_gl_to_tier1": 0.0,
+        "uninsured_share": 0.0
+      },
+      {
+        "cert": 420,
+        "name": "Bank of Vici",
+        "score_percentile": 0.9990931761505327,
+        "pd_4q": 0.30549032451268154,
+        "unrealised_gl_to_tier1": -0.35095836087243887,
         "uninsured_share": 0.0
       },
       {
         "cert": 33802,
         "name": "Tioga-Franklin Savings Bank",
         "score_percentile": 0.998866470188166,
+        "pd_4q": 0.2817887394754465,
         "unrealised_gl_to_tier1": 0.0236985236985237,
         "uninsured_share": 0.0
       },
@@ -373,6 +379,7 @@
         "cert": 25744,
         "name": "Small Business Bank",
         "score_percentile": 0.9986397642257991,
+        "pd_4q": 0.26858638786227357,
         "unrealised_gl_to_tier1": 0.0,
         "uninsured_share": 0.0
       },
@@ -380,57 +387,65 @@
         "cert": 10872,
         "name": "Chesterfield State Bank",
         "score_percentile": 0.9984130582634323,
+        "pd_4q": 0.21481192660745468,
         "unrealised_gl_to_tier1": -0.036774193548387096,
         "uninsured_share": 0.0
       },
       {
-        "cert": 25054,
-        "name": "Summit National Bank",
+        "cert": 58590,
+        "name": "Nano Banc",
         "score_percentile": 0.9981863523010656,
-        "unrealised_gl_to_tier1": -0.2163141993957704,
-        "uninsured_share": 0.0
-      },
-      {
-        "cert": 420,
-        "name": "Bank of Vici",
-        "score_percentile": 0.9979596463386987,
-        "unrealised_gl_to_tier1": -0.35095836087243887,
+        "pd_4q": 0.20135423176856354,
+        "unrealised_gl_to_tier1": -0.010096176850567013,
         "uninsured_share": 0.0
       },
       {
         "cert": 10816,
         "name": "Grand Rivers Community Bank",
-        "score_percentile": 0.9977329403763319,
+        "score_percentile": 0.9979596463386987,
+        "pd_4q": 0.13341766636912758,
         "unrealised_gl_to_tier1": -0.002834868887313962,
         "uninsured_share": 0.0
       },
       {
-        "cert": 17001,
-        "name": "First Security Bank and Trust Company",
-        "score_percentile": 0.9975062344139651,
-        "unrealised_gl_to_tier1": -0.0009301538981904278,
+        "cert": 25054,
+        "name": "Summit National Bank",
+        "score_percentile": 0.9977329403763319,
+        "pd_4q": 0.09556783775109451,
+        "unrealised_gl_to_tier1": -0.2163141993957704,
         "uninsured_share": 0.0
       },
       {
         "cert": 178,
         "name": "Talbot State Bank",
-        "score_percentile": 0.9972795284515983,
+        "score_percentile": 0.9975062344139651,
+        "pd_4q": 0.09045102649338571,
         "unrealised_gl_to_tier1": -0.396732788798133,
+        "uninsured_share": 0.0
+      },
+      {
+        "cert": 12107,
+        "name": "Farmers State Bank",
+        "score_percentile": 0.9972795284515983,
+        "pd_4q": 0.05890986756436859,
+        "unrealised_gl_to_tier1": -0.5907786493208341,
+        "uninsured_share": 0.0
+      },
+      {
+        "cert": 8122,
+        "name": "First & Peoples Bank and Trust Company",
+        "score_percentile": 0.9970528224892314,
+        "pd_4q": 0.05399158374612514,
+        "unrealised_gl_to_tier1": -0.5413632025717012,
         "uninsured_share": 0.0
       },
       {
         "cert": 28266,
         "name": "Connect Community Bank",
-        "score_percentile": 0.9970528224892314,
+        "score_percentile": 0.9968261165268647,
+        "pd_4q": 0.05141813143684359,
         "unrealised_gl_to_tier1": -0.28480629539951574,
         "uninsured_share": 0.0
-      },
-      {
-        "cert": 58741,
-        "name": "Fieldpoint Private Bank & Trust",
-        "score_percentile": 0.9968261165268647,
-        "unrealised_gl_to_tier1": -0.13541466538584696,
-        "uninsured_share": 0.1349544991126383
       }
     ]
   },
@@ -461,9 +476,9 @@
       "pillar": "market",
       "tier": 2,
       "rating": "flagged for review",
-      "fails": 1,
-      "warns": 0,
-      "next_review": "2027-06-07"
+      "fails": 2,
+      "warns": 2,
+      "next_review": "2027-06-13"
     },
     {
       "id": "ews-bank-failure",
@@ -472,8 +487,8 @@
       "tier": 2,
       "rating": "flagged for review",
       "fails": 1,
-      "warns": 2,
-      "next_review": "2027-12-09"
+      "warns": 0,
+      "next_review": "2027-12-15"
     },
     {
       "id": "market-var",
@@ -492,61 +507,61 @@
       "tier": 1,
       "rating": "flagged for review",
       "fails": 2,
-      "warns": 7,
-      "next_review": "2027-12-09"
+      "warns": 10,
+      "next_review": "2027-12-15"
     }
   ],
   "desk": {
     "contract": "tickforge-paper-log/1",
-    "last_hash": "6d02b565bcd8ebc28ca7d1b39b0d2d36ecc65c35930f84c9062bdcee5dc43cfb",
-    "events": 16802,
-    "start": "2026-12-09 16:37:00.038043355+00:00",
-    "end": "2026-12-09 17:36:00.095890451+00:00",
-    "minutes": 60,
-    "fills": 4256,
-    "final_position_btc": 0.00051,
-    "equity_usdt": -18.219975050000706,
-    "reconciliation_max_abs_usdt": 4.999998215460266e-07,
-    "spread_pnl_usdt": -15.29424135000046,
-    "inventory_pnl_usdt": -0.5006515000000256,
-    "mean_var_usdt": 0.7611729348137739,
+    "last_hash": "8b4bce0e1b3478b1669fb0cbc5a5e16c731b94b804aa8715935dc5c3ac4e6d01",
+    "events": 65639,
+    "start": "2026-12-15 02:29:00.086113413+00:00",
+    "end": "2026-12-15 06:40:00.091454717+00:00",
+    "minutes": 252,
+    "fills": 17982,
+    "final_position_btc": 0.00049,
+    "equity_usdt": -61.53638834999958,
+    "reconciliation_max_abs_usdt": 4.999999703159119e-07,
+    "spread_pnl_usdt": -55.79540169999972,
+    "inventory_pnl_usdt": -3.3507461999999695,
+    "mean_var_usdt": 0.606145224960056,
     "backtest": {
-      "observations": 49,
-      "exceptions": 2,
-      "expected": 0.49000000000000044,
-      "exceptions_inventory_var": 12,
-      "exceptions_opening_position_var": 43,
-      "kupiec_p": 0.10332306604295262,
-      "christoffersen_cc_p": 0.24323502301560912
+      "observations": 241,
+      "exceptions": 8,
+      "expected": 2.410000000000002,
+      "exceptions_inventory_var": 14,
+      "exceptions_opening_position_var": 151,
+      "kupiec_p": 0.004308392559409531,
+      "christoffersen_cc_p": 0.0008387282432008994
     },
     "limits": [
       {
         "limit": "max_position_btc",
-        "observed": 0.00541,
+        "observed": 0.00929,
         "limit_value": 0.01,
         "breach": false
       },
       {
         "limit": "var99_1m_usdt",
-        "observed": 0.9089001600000082,
+        "observed": 1.1905812655976706,
         "limit_value": 3.0,
         "breach": false
       },
       {
         "limit": "max_drawdown_usdt",
-        "observed": 18.0666600500007,
+        "observed": 61.35793834999969,
         "limit_value": 25.0,
-        "breach": false
+        "breach": true
       },
       {
         "limit": "max_notional_usdt",
-        "observed": 274.35822265,
+        "observed": 421.91635864999995,
         "limit_value": 1500.0,
         "breach": false
       }
     ],
-    "limit_breaches": 0,
-    "log": "run1/paper.log"
+    "limit_breaches": 1,
+    "log": "run2/paper.log"
   },
-  "content_hash": "bf6a75a53a3c5d766b7c02babddc0eaf54a3926ee1da8e64f0281ddbed60dca4"
+  "content_hash": "5836943660184ef11f52d438a11de2000e2bc677dd26ed69bf59595cbe890560"
 }

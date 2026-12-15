@@ -6,7 +6,7 @@
       "note": "",
       "status": "PASS",
       "threshold": "no contract error",
-      "value": "16,802 events, hash 6d02b565bcd8"
+      "value": "65,639 events, hash 8b4bce0e1b34"
     },
     {
       "category": "data quality",
@@ -20,25 +20,25 @@
       "category": "outcome analysis",
       "name": "one-minute VaR forecasts in the back-test",
       "note": "",
-      "status": "FAIL",
+      "status": "WARN",
       "threshold": ">= 250 / 50",
-      "value": "49"
+      "value": "241"
     },
     {
       "category": "outcome analysis",
       "name": "Kupiec POF, 99% VaR",
       "note": "",
-      "status": "PASS",
+      "status": "FAIL",
       "threshold": "p >= 0.05 / 0.01",
-      "value": "2 exceptions, p 0.103"
+      "value": "8 exceptions, p 0.004"
     },
     {
       "category": "outcome analysis",
       "name": "Christoffersen conditional coverage",
       "note": "",
-      "status": "PASS",
+      "status": "FAIL",
       "threshold": "p >= 0.05 / 0.01",
-      "value": "0.243"
+      "value": "0.001"
     },
     {
       "category": "benchmarking",
@@ -46,7 +46,7 @@
       "note": "",
       "status": "INFO",
       "threshold": "info",
-      "value": "12 vs champion 2"
+      "value": "14 vs champion 8"
     },
     {
       "category": "benchmarking",
@@ -54,23 +54,23 @@
       "note": "",
       "status": "INFO",
       "threshold": "info",
-      "value": "43 vs champion 2"
+      "value": "151 vs champion 8"
     },
     {
       "category": "outcome analysis",
       "name": "desk limit breaches in the run",
       "note": "",
-      "status": "PASS",
+      "status": "WARN",
       "threshold": "0 / 1",
-      "value": "0 of 4"
+      "value": "1 of 4"
     }
   ],
   "code_hash": "2920e284a7459a9cd6d97266c4bfe38eea4d494ba3321bbb8e83b706c5c39afd",
-  "fails": 1,
+  "fails": 2,
   "model_id": "desk-var",
-  "next_review": "2027-06-07",
+  "next_review": "2027-06-13",
   "rating": "flagged for review",
-  "result_hash": "3183ab94bd41007464c3101b734c69e12a869ecbb4ee56f352b9d7223f7071d5",
-  "validated_on": "2026-12-09",
-  "warns": 0
+  "result_hash": "150df255770af37f806f735d660759c504d7fae4131e4528965b2c06768a4017",
+  "validated_on": "2026-12-15",
+  "warns": 2
 }

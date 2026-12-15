@@ -111,8 +111,10 @@ inventory misses adverse selection, the loss on the flow itself.
 
 ## Limitations
 
-- A one-hour run gives about 60 one-minute forecasts, too few for a 99% back-test to have power;
-  the statistics show the machinery, not a verdict on the model.
+- A 99% one-minute back-test needs about 250 forecasts (four hours) before it has any power;
+  shorter runs show the machinery, not a verdict on the model.
+- Desk losses cluster (adverse selection persists for minutes), which violates the independence
+  that the trailing-window forecast assumes; a conditional-volatility forecast is the next step.
 - Fills come from Tickforge's conservative L2 queue model, not a venue. Maker fees are zero in
   the default Tickforge parameters and are shown separately there.
 """

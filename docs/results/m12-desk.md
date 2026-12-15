@@ -8,11 +8,11 @@ fills are simulated against the public Binance BTCUSDT feed.
 
 | item | value |
 |---|---|
-| window (UTC) | 2026-12-09 16:37:00 to 2026-12-09 17:36:00 (60 one-minute marks) |
-| log events / final hash | 16,802 / `6d02b565bcd8ebc2` |
-| fills | 4,256 |
-| final inventory | 0.00051 BTC |
-| marked equity | -18.2200 USDT |
+| window (UTC) | 2026-12-15 02:29:00 to 2026-12-15 06:40:00 (252 one-minute marks) |
+| log events / final hash | 65,639 / `8b4bce0e1b3478b1` |
+| fills | 17,982 |
+| final inventory | 0.00049 BTC |
+| marked equity | -61.5364 USDT |
 | reconciliation, Bastion replay vs desk equity | max abs 5.00e-07 USDT |
 
 Bastion rebuilds position and cash from the fills alone and reconciles to the desk's own marks;
@@ -22,20 +22,20 @@ any position mismatch or broken hash link stops the report.
 
 | component | USDT |
 |---|---|
-| spread capture (P&L minus inventory revaluation) | -15.2942 |
-| inventory revaluation (opening position times mid move) | -0.5007 |
+| spread capture (P&L minus inventory revaluation) | -55.7954 |
+| inventory revaluation (opening position times mid move) | -3.3507 |
 
 ## Desk VaR back-test (one-minute, 99%)
 
 | statistic | value |
 |---|---|
-| forecasts | 49 |
-| exceptions (expected) | 2 (0.49) |
-| Kupiec POF p-value | 0.103 |
-| Christoffersen conditional coverage p-value | 0.243 |
-| challenger: inventory-only VaR exceptions | 12 |
-| challenger: opening-position VaR exceptions | 43 |
-| mean VaR forecast | 0.7612 USDT |
+| forecasts | 241 |
+| exceptions (expected) | 8 (2.41) |
+| Kupiec POF p-value | 0.004 |
+| Christoffersen conditional coverage p-value | 0.001 |
+| challenger: inventory-only VaR exceptions | 14 |
+| challenger: opening-position VaR exceptions | 151 |
+| mean VaR forecast | 0.6061 USDT |
 
 The champion forecast is the larger of an inventory VaR (exposure = the larger of opening and
 trailing average intra-minute peak inventory, times the trailing mid-return quantile) and a
@@ -49,14 +49,16 @@ inventory misses adverse selection, the loss on the flow itself.
 
 | limit | observed | limit | status |
 |---|---|---|---|
-| max_position_btc | 0.00541 | 0.01 | within |
-| var99_1m_usdt | 0.9089 | 3 | within |
-| max_drawdown_usdt | 18.07 | 25 | within |
-| max_notional_usdt | 274.4 | 1,500 | within |
+| max_position_btc | 0.00929 | 0.01 | within |
+| var99_1m_usdt | 1.191 | 3 | within |
+| max_drawdown_usdt | 61.36 | 25 | BREACH |
+| max_notional_usdt | 421.9 | 1,500 | within |
 
 ## Limitations
 
-- A one-hour run gives about 60 one-minute forecasts, too few for a 99% back-test to have power;
-  the statistics show the machinery, not a verdict on the model.
+- A 99% one-minute back-test needs about 250 forecasts (four hours) before it has any power;
+  shorter runs show the machinery, not a verdict on the model.
+- Desk losses cluster (adverse selection persists for minutes), which violates the independence
+  that the trailing-window forecast assumes; a conditional-volatility forecast is the next step.
 - Fills come from Tickforge's conservative L2 queue model, not a venue. Maker fees are zero in
   the default Tickforge parameters and are shown separately there.
