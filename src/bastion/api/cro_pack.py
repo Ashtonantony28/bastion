@@ -115,7 +115,7 @@ def render(data: dict) -> str:
                  for b in sorted(st["banks"], key=lambda b: b["min_cet1_ratio"])]  # fmt: skip
     irr_rows = [[e(b["name"]), f"{b['assets_bn']:,.0f}", _pct(100 * b["outlier_ratio"]), e(b["worst_scenario"]),
                  _pct(100 * b["outlier_ratio_run_prone"])] for b in ir["large_bank_top"]]  # fmt: skip
-    ews_rows = [[e(b["name"]), f"{100 * b['score_percentile']:.1f}",
+    ews_rows = [[e(b["name"]), _pct(100 * b["pd_4q"], 2) if "pd_4q" in b else "n/a", f"{100 * b['score_percentile']:.1f}",
                  _pct(None if b["unrealised_gl_to_tier1"] is None else 100 * b["unrealised_gl_to_tier1"]),
                  _pct(None if b["uninsured_share"] is None else 100 * b["uninsured_share"])]
                 for b in data["ews_watchlist"]["banks"][:10]]  # fmt: skip
@@ -156,8 +156,8 @@ stress jump-off {e(st["jump_off"])}. Trading and swap books are synthetic. Not a
 <p class="sub">EVE under the six BCBS shocks with capped non-maturity deposits; largest outliers among banks over $10bn.</p>
 {_table(["bank", "assets $bn", "worst EVE / Tier 1", "scenario", "run-prone"], irr_rows, {1, 2, 4})}
 <h2>Early-warning watchlist</h2>
-<p class="sub">Ten highest scores on the {e(data["ews_watchlist"]["date"])} filings. The model is flagged for review; scores rank banks and are not failure probabilities.</p>
-{_table(["bank", "score percentile", "unrealised G/L / Tier 1", "uninsured deposits"], ews_rows, {1, 2, 3})}
+<p class="sub">Ten highest scores on the {e(data["ews_watchlist"]["date"])} filings. PD is the prior-corrected probability of failure within four quarters (ADR 0013).</p>
+{_table(["bank", "4-quarter PD", "score percentile", "unrealised G/L / Tier 1", "uninsured deposits"], ews_rows, {1, 2, 3, 4})}
 <h2 class="page">Model risk</h2>
 <p class="sub">Independent validation results (SR 11-7 style), with the most severe findings per model.</p>
 {"".join(model_blocks)}

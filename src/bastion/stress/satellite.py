@@ -111,3 +111,18 @@ def adf_pvalue(x: pd.Series) -> float:
 def cumulative_loss(rates_pct: pd.Series) -> float:
     """Cumulative loss over the path, percent of (constant) balance: sum of quarterly rates / 4."""
     return float(rates_pct.sum() / 4.0)
+
+
+def range_exceedance(
+    sat: Satellite, train: pd.DataFrame, scenario: pd.DataFrame
+) -> tuple[str, float]:
+    """Largest distance of a scenario driver outside its training range, as a share of that range
+    (0 = inside). A satellite is linear, so far outside its range it extrapolates (ADR 0013)."""
+    worst, share = "", 0.0
+    for k in sat.beta:
+        lo, hi = float(train[k].min()), float(train[k].max())
+        width = max(hi - lo, 1e-12)
+        out = max(lo - float(scenario[k].min()), float(scenario[k].max()) - hi, 0.0) / width
+        if out > share:
+            worst, share = k, out
+    return worst, share

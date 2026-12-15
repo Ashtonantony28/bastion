@@ -29,12 +29,12 @@ OUTLIER = 0.15
 
 
 def _ews_watchlist(lh: Lakehouse, d: str) -> dict:
-    from bastion.ews.model import LABEL, Y2023, fit, window
+    from bastion.ews.model import LABEL, PRODUCTION, fit, window
 
     df = lh._q("select * from ews_features order by cert, repdte")
     df[LABEL] = df[LABEL].astype(bool)
-    train = window(df, Y2023.train_from, Y2023.train_to)
-    span = (str(Y2023.train_from)[:10], str(Y2023.train_to)[:10])
+    train = window(df, PRODUCTION.train_from, PRODUCTION.train_to)
+    span = (str(PRODUCTION.train_from)[:10], str(PRODUCTION.train_to)[:10])
     if (
         train[LABEL].nunique() < 2
     ):  # small samples (the CI fixtures): every labelled quarter before d
@@ -42,7 +42,9 @@ def _ews_watchlist(lh: Lakehouse, d: str) -> dict:
         span = (str(train["repdte"].min())[:10], str(train["repdte"].max())[:10])
     models = fit(train, "camels_rate_run")
     now = df[pd.to_datetime(df["repdte"]) == pd.Timestamp(d)].copy()
-    now["score"] = models.score(now)["p_logit"].to_numpy()
+    sc = models.score(now)
+    now["score"] = sc["p_logit"].to_numpy()
+    now["pd"] = sc["pd_logit"].to_numpy()
     now["pctile"] = now["score"].rank(pct=True)
     names = lh._q("select cert, name from bank_institution")
     top = now.nlargest(N_WATCH, "score").merge(names, on="cert", how="left")
@@ -56,6 +58,7 @@ def _ews_watchlist(lh: Lakehouse, d: str) -> dict:
             "cert": int(r["cert"]),
             "name": str(r["name"]),
             "score_percentile": float(r["pctile"]),
+            "pd_4q": float(r["pd"]),
         }
         rec.update({v: (None if pd.isna(r.get(k)) else float(r[k])) for k, v in cols.items()})
         out.append(rec)
@@ -354,7 +357,7 @@ def render(data: dict) -> str:
         ]
         for b in ir["large_bank_top"]
     ]
-    ews_rows = [[e(b["name"]), f"{100 * b['score_percentile']:.1f}", _pct(None if b["unrealised_gl_to_tier1"] is None else 100 * b["unrealised_gl_to_tier1"]),
+    ews_rows = [[e(b["name"]), _pct(100 * b["pd_4q"], 2) if "pd_4q" in b else "n/a", f"{100 * b['score_percentile']:.1f}", _pct(None if b["unrealised_gl_to_tier1"] is None else 100 * b["unrealised_gl_to_tier1"]),
                  _pct(None if b["uninsured_share"] is None else 100 * b["uninsured_share"])] for b in data["ews_watchlist"]["banks"]]  # fmt: skip
     model_rows = [
         [
@@ -390,8 +393,8 @@ def render(data: dict) -> str:
 <p class="sub">{ir["outliers"]:,} of {ir["banks_screened"]:,} banks fail the 15% EVE outlier test (BCBS caps on non-maturity deposits); {ir["outliers_run_prone"]:,} if uninsured deposits are treated as non-core. Largest exposures among banks over $10bn:</p>
 {_table(["bank", "assets $bn", "worst EVE / Tier 1", "scenario", "run-prone"], irr_rows, {1, 2, 4})}
 <h2>Early-warning watchlist</h2>
-<p class="sub">Highest model scores on the {e(data["ews_watchlist"]["date"])} filings (logistic model, CAMELS plus rate and run features, trained {e(data["ews_watchlist"]["train_window"][0])} to {e(data["ews_watchlist"]["train_window"][1])}). The model is flagged for review: scores are a ranking, not a probability of failure.</p>
-{_table(["bank", "score percentile", "unrealised G/L / Tier 1", "uninsured deposits"], ews_rows, {1, 2, 3})}
+<p class="sub">Highest model scores on the {e(data["ews_watchlist"]["date"])} filings (logistic model, CAMELS plus rate and run features, trained {e(data["ews_watchlist"]["train_window"][0])} to {e(data["ews_watchlist"]["train_window"][1])}). PD is the prior-corrected probability of failure within four quarters (ADR 0013).</p>
+{_table(["bank", "4-quarter PD", "score percentile", "unrealised G/L / Tier 1", "uninsured deposits"], ews_rows, {1, 2, 3, 4})}
 <h2>Model inventory</h2>{_table(["model", "pillar", "tier", "rating", "fail", "warn", "next review"], model_rows, {2, 4, 5})}
 <h2>Figures</h2>{figs}
 <footer>Generated {e(data["generated_on"])} by <code>bastion dashboard build</code>. Data hash {e(data.get("content_hash", "")[:12])}.</footer>

@@ -25,6 +25,30 @@
       "value": "-85% (0.67% vs 4.31%)"
     },
     {
+      "category": "outcome analysis",
+      "name": "2008 path outside the pre-2007 training range, Residential mortgages",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (explains back-test error)",
+      "value": "hpi_yoy 105%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2001 recession back-test error, Residential mortgages",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+      "value": "-40%, -0.16pp (0.24% vs 0.39%)"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Fed 2026 severely adverse drivers inside the training range, Residential mortgages",
+      "note": "ADR 0013",
+      "status": "WARN",
+      "threshold": "<= 0% / 25% of range",
+      "value": "hpi_yoy 6% outside"
+    },
+    {
       "category": "benchmarking",
       "name": "challenger back-test relative error, Residential mortgages",
       "note": "",
@@ -63,6 +87,30 @@
       "status": "WARN",
       "threshold": "abs err <= 30% / 60%",
       "value": "-48% (2.13% vs 4.11%)"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 path outside the pre-2007 training range, Commercial real estate",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (explains back-test error)",
+      "value": "ur_chg4 89%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2001 recession back-test error, Commercial real estate",
+      "note": "ADR 0013",
+      "status": "WARN",
+      "threshold": "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+      "value": "+204%, +0.46pp (0.68% vs 0.23%)"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Fed 2026 severely adverse drivers inside the training range, Commercial real estate",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "<= 0% / 25% of range",
+      "value": "all inside"
     },
     {
       "category": "benchmarking",
@@ -105,6 +153,30 @@
       "value": "+79% (6.79% vs 3.79%)"
     },
     {
+      "category": "outcome analysis",
+      "name": "2008 path outside the pre-2007 training range, C&I",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (explains back-test error)",
+      "value": "bbb_spread 165%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2001 recession back-test error, C&I",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+      "value": "-5%, -0.14pp (2.42% vs 2.56%)"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Fed 2026 severely adverse drivers inside the training range, C&I",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "<= 0% / 25% of range",
+      "value": "all inside"
+    },
+    {
       "category": "benchmarking",
       "name": "challenger back-test relative error, C&I",
       "note": "",
@@ -143,6 +215,30 @@
       "status": "PASS",
       "threshold": "abs err <= 30% / 60%",
       "value": "-16% (14.80% vs 17.65%)"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2008 path outside the pre-2007 training range, Credit cards",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (explains back-test error)",
+      "value": "ur_chg4 89%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2001 recession back-test error, Credit cards",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+      "value": "-11%, -1.30pp (10.36% vs 11.66%)"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Fed 2026 severely adverse drivers inside the training range, Credit cards",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "<= 0% / 25% of range",
+      "value": "all inside"
     },
     {
       "category": "benchmarking",
@@ -185,6 +281,30 @@
       "value": "-39% (3.63% vs 5.99%)"
     },
     {
+      "category": "outcome analysis",
+      "name": "2008 path outside the pre-2007 training range, Other consumer",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (explains back-test error)",
+      "value": "ur_chg4 89%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2001 recession back-test error, Other consumer",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+      "value": "-19%, -0.53pp (2.20% vs 2.73%)"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Fed 2026 severely adverse drivers inside the training range, Other consumer",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "<= 0% / 25% of range",
+      "value": "all inside"
+    },
+    {
       "category": "benchmarking",
       "name": "challenger back-test relative error, Other consumer",
       "note": "",
@@ -225,6 +345,30 @@
       "value": "-15% (4.11% vs 4.83%)"
     },
     {
+      "category": "outcome analysis",
+      "name": "2008 path outside the pre-2007 training range, Other loans (all-loan rate)",
+      "note": "",
+      "status": "INFO",
+      "threshold": "info (explains back-test error)",
+      "value": "bbb_spread 165%"
+    },
+    {
+      "category": "outcome analysis",
+      "name": "2001 recession back-test error, Other loans (all-loan rate)",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+      "value": "+2%, +0.03pp (1.90% vs 1.87%)"
+    },
+    {
+      "category": "conceptual soundness",
+      "name": "Fed 2026 severely adverse drivers inside the training range, Other loans (all-loan rate)",
+      "note": "ADR 0013",
+      "status": "WARN",
+      "threshold": "<= 0% / 25% of range",
+      "value": "hpi_yoy 6% outside"
+    },
+    {
       "category": "benchmarking",
       "name": "challenger back-test relative error, Other loans (all-loan rate)",
       "note": "",
@@ -249,12 +393,12 @@
       "value": "differs: ur"
     }
   ],
-  "code_hash": "03c503c3cc140feda0ddd56b744be95bc0d2f6cf303bcb16eb758568b640e5e4",
+  "code_hash": "47b868ec6481d91327b7c0391361c3d4e98bb1d6c81d59c7eb1e099253db7281",
   "fails": 2,
   "model_id": "stress-satellites",
-  "next_review": "2027-12-09",
+  "next_review": "2027-12-15",
   "rating": "flagged for review",
-  "result_hash": "a16a5d858c26f3e0fd11275e6754998c6f18c9319be161d413ba6fc25be5c01e",
-  "validated_on": "2026-12-09",
-  "warns": 7
+  "result_hash": "029575c5f0fd4abf18964552e2d9086228f7463cc8d10309c8f6501202a9d0f2",
+  "validated_on": "2026-12-15",
+  "warns": 10
 }

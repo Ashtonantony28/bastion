@@ -33,7 +33,7 @@ def _p(x: float) -> str:
 
 # --------------------------------------------------------------------------- early warning
 def validate_ews(entry: ModelEntry) -> Validation:
-    from bastion.ews.model import CRISIS, LABEL, Y2023, evaluate, fit, window
+    from bastion.ews.model import CRISIS, LABEL, PRODUCTION, Y2023, evaluate, fit, window
     from bastion.reports.ews import load_features
 
     v = Validation(entry)
@@ -81,22 +81,30 @@ def validate_ews(entry: ModelEntry) -> Validation:
     )
 
     s = crisis.test_scores
-    y, p = s[LABEL].astype(int).to_numpy(), s["p_logit"].to_numpy()
-    h, hp = hosmer_lemeshow(y, p)
+    y = s[LABEL].astype(int).to_numpy()
+    for col, label in (
+        ("pd_logit", "prior-corrected PD"),
+        ("p_logit", "raw balanced-weight score"),
+    ):
+        p = s[col].to_numpy()
+        h, hp = hosmer_lemeshow(y, p)
+        champion = col == "pd_logit"
+        v.add(
+            "calibration" if champion else "benchmarking",
+            f"Hosmer-Lemeshow, {label} (crisis test)",
+            f"H = {h:,.1f}, p = {hp:.3g}",
+            f"p >= {P_WARN} / {P_FAIL}" if champion else "info",
+            grade(hp, P_WARN, P_FAIL) if champion else "INFO",
+            note="ADR 0013" if champion else "balanced class weights inflate raw scores",
+        )
+    pdm = s["pd_logit"].to_numpy()
+    rel = pdm.mean() / max(y.mean(), 1e-12) - 1
     v.add(
         "calibration",
-        "Hosmer-Lemeshow, logit scores read as probabilities (crisis test)",
-        f"H = {h:,.0f}, p = {hp:.3g}",
-        "p >= 0.05",
-        "PASS" if hp >= P_WARN else "WARN",
-        note="expected: balanced class weights inflate scores; use is ranking only",
-    )
-    v.add(
-        "calibration",
-        "mean score vs observed failure rate (crisis test)",
-        f"{p.mean():.2%} vs {y.mean():.2%}",
-        "info",
-        "INFO",
+        "mean PD vs observed failure rate (crisis test)",
+        f"{pdm.mean():.2%} vs {y.mean():.2%} ({rel:+.0%})",
+        "abs rel err <= 30% / 60%",
+        grade(abs(rel), 0.30, 0.60, False),
     )
 
     gbm_auc, log_auc = crisis.out_of_time["gbm"]["auc"], crisis.out_of_time["logit"]["auc"]
@@ -109,14 +117,15 @@ def validate_ews(entry: ModelEntry) -> Validation:
         note="a much better challenger suggests the champion misses structure",
     )
 
-    # stability: Y2023-trained model scores, training window vs the latest filing quarter
+    # stability: the production refresh (ADR 0013) scores the latest filings
+    train = window(df, PRODUCTION.train_from, PRODUCTION.train_to)
     models = fit(train, fs)
     latest = df["repdte"].max()
     now = df[pd.to_datetime(df["repdte"]) == pd.Timestamp(latest)]
     sp = psi(models.score(train)["p_logit"], models.score(now)["p_logit"])
     v.add(
         "stability",
-        f"score PSI, 2006-2019 vs {pd.Timestamp(latest).date()}",
+        f"score PSI, production window 2006-2024 vs {pd.Timestamp(latest).date()}",
         f"{sp:.3f}",
         f"<= {PSI_WARN} / {PSI_FAIL}",
         grade(sp, PSI_WARN, PSI_FAIL, False),
@@ -422,6 +431,11 @@ def validate_irrbb(entry: ModelEntry) -> Validation:
 
 
 # --------------------------------------------------------------------------- stress satellites
+BT01_FIT_END = "1999-12-31"  # second out-of-time back-test (ADR 0013): the 2001 recession
+BT01_PATH = ("2000-03-31", "2002-03-31")
+ORDER_G = {"PASS": 0, "WARN": 1, "FAIL": 2}
+
+
 def validate_stress(entry: ModelEntry) -> Validation:
     from bastion.reports.stress import BT_FIT_END, BT_JUMP, BT_PATH, FIRST_Q, LABEL, _load
     from bastion.stress import drivers, satellite
@@ -461,6 +475,43 @@ def validate_stress(entry: ModelEntry) -> Validation:
             f"{rel:+.0%} ({pred:.2f}% vs {actual:.2f}%)",
             "abs err <= 30% / 60%",
             grade(abs(rel), 0.30, 0.60, False),
+        )
+        k08, x08 = satellite.range_exceedance(
+            early, hist.loc[satellite.FIT_START : BT_FIT_END], path
+        )
+        v.add(
+            "outcome analysis",
+            f"2008 path outside the pre-2007 training range, {LABEL[p]}",
+            f"{k08 or 'none'} {x08:.0%}",
+            "info (explains back-test error)",
+            "INFO",
+        )
+        e01 = satellite.fit(p, nco[p], hist, end=BT01_FIT_END)
+        path01 = hist.loc[BT01_PATH[0] : BT01_PATH[1]]
+        a01 = satellite.cumulative_loss(nco[p].loc[path01.index])
+        p01 = satellite.cumulative_loss(e01.project(path01, float(nco[p].loc[BT01_FIT_END])))
+        r01, d01 = (p01 - a01) / a01, abs(p01 - a01)
+        g01 = min(
+            grade(abs(r01), 0.30, 0.60, False),
+            grade(d01, 0.25, 0.50, False),
+            key=ORDER_G.__getitem__,
+        )
+        v.add(
+            "outcome analysis",
+            f"2001 recession back-test error, {LABEL[p]}",
+            f"{r01:+.0%}, {p01 - a01:+.2f}pp ({p01:.2f}% vs {a01:.2f}%)",
+            "abs err <= 30% / 60%, or <= 0.25pp / 0.5pp",
+            g01,
+            note="ADR 0013",
+        )
+        k26, x26 = satellite.range_exceedance(full, hist.loc[satellite.FIT_START :], sa)
+        v.add(
+            "conceptual soundness",
+            f"Fed 2026 severely adverse drivers inside the training range, {LABEL[p]}",
+            f"{k26 or 'all inside'} {x26:.0%} outside" if x26 else "all inside",
+            "<= 0% / 25% of range",
+            grade(x26, 0.0, 0.25, False),
+            note="ADR 0013",
         )
         ch = satellite.fit_challenger(nco[p], hist, end=BT_FIT_END)
         crel = (satellite.cumulative_loss(ch.project(path, 0.0)) - actual) / actual

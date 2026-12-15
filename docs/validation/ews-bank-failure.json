@@ -42,19 +42,27 @@
     },
     {
       "category": "calibration",
-      "name": "Hosmer-Lemeshow, logit scores read as probabilities (crisis test)",
-      "note": "expected: balanced class weights inflate scores; use is ranking only",
-      "status": "WARN",
-      "threshold": "p >= 0.05",
-      "value": "H = 15,621, p = 0"
+      "name": "Hosmer-Lemeshow, prior-corrected PD (crisis test)",
+      "note": "ADR 0013",
+      "status": "PASS",
+      "threshold": "p >= 0.05 / 0.01",
+      "value": "H = 10.1, p = 0.26"
+    },
+    {
+      "category": "benchmarking",
+      "name": "Hosmer-Lemeshow, raw balanced-weight score (crisis test)",
+      "note": "balanced class weights inflate raw scores",
+      "status": "INFO",
+      "threshold": "info",
+      "value": "H = 15,620.9, p = 0"
     },
     {
       "category": "calibration",
-      "name": "mean score vs observed failure rate (crisis test)",
+      "name": "mean PD vs observed failure rate (crisis test)",
       "note": "",
-      "status": "INFO",
-      "threshold": "info",
-      "value": "9.20% vs 0.94%"
+      "status": "PASS",
+      "threshold": "abs rel err <= 30% / 60%",
+      "value": "1.00% vs 0.94% (+7%)"
     },
     {
       "category": "benchmarking",
@@ -66,11 +74,11 @@
     },
     {
       "category": "stability",
-      "name": "score PSI, 2006-2019 vs 2025-12-31",
+      "name": "score PSI, production window 2006-2024 vs 2025-12-31",
       "note": "",
-      "status": "WARN",
+      "status": "PASS",
       "threshold": "<= 0.1 / 0.25",
-      "value": "0.124"
+      "value": "0.050"
     },
     {
       "category": "stability",
@@ -78,7 +86,7 @@
       "note": "",
       "status": "FAIL",
       "threshold": "<= 0.1 / 0.25",
-      "value": "unrealized_gain_to_tier1 2.218"
+      "value": "unrealized_gain_to_tier1 1.685"
     },
     {
       "category": "outcome analysis",
@@ -89,12 +97,12 @@
       "value": "92%"
     }
   ],
-  "code_hash": "123edbc7cbd0e7ee9ed5e5f9bddea7df4c78a633558707d918478831a32a6916",
+  "code_hash": "5e12e72e1d5d4d8395cabd1c8c4153cfff1620ee41a067a2b3a6e4f7ae33cbdf",
   "fails": 1,
   "model_id": "ews-bank-failure",
-  "next_review": "2027-12-09",
+  "next_review": "2027-12-15",
   "rating": "flagged for review",
-  "result_hash": "7645b11af812853b80ea2efab2707c4e4db273b98f09aaaa9475dfa3d74922e6",
-  "validated_on": "2026-12-09",
-  "warns": 2
+  "result_hash": "52de08673cb58c50fe95f710dd6dc2903c72ae901381424cc31c101e173095e6",
+  "validated_on": "2026-12-15",
+  "warns": 0
 }

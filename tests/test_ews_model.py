@@ -55,3 +55,15 @@ def test_evaluate_finds_signal_and_is_deterministic():
     assert a.out_of_time["logit"]["auc"] > 0.75
     assert a.out_of_time["gbm"]["auc"] > 0.7
     assert set(pd.to_datetime(a.test_scores["repdte"]).dt.year) == {2013}
+
+
+def test_prior_correction_inverts_balanced_weights():
+    import numpy as np
+
+    from bastion.ews.model import prior_correct
+
+    # a balanced-weight score of 0.5 means "as likely as the average failure": the base rate
+    assert abs(prior_correct(np.array([0.5]), 0.01)[0] - 0.01) < 1e-12
+    p = np.array([0.1, 0.5, 0.9, 0.99])
+    out = prior_correct(p, 0.02)
+    assert np.all(np.diff(out) > 0) and np.all(out < p)
