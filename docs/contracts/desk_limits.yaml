@@ -1,0 +1,10 @@
+# Desk limits for the Tickforge paper market-making desk (ADR 0012). One file, read by Bastion's
+# desk risk and meant to be read by Tickforge's quoting engine, so the two cannot disagree.
+# Units: BTC and USDT. Paper trading only; no real orders exist (Tickforge CLAUDE.md rule 4).
+contract: tickforge-paper-log/1
+desk: tickforge-btcusdt-mm
+limits:
+  max_position_btc: 0.01       # equals Tickforge PaperParams.max_pos (1,000,000 at 1e-8)
+  max_notional_usdt: 1500      # gross inventory at mid
+  var99_1m_usdt: 3.0           # one-minute 99% VaR forecast
+  max_drawdown_usdt: 25.0      # peak-to-trough on marked equity

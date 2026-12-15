@@ -1,6 +1,6 @@
 # 0006: Loose coupling with Tickforge via file contract and a shared `quantval` package
 
-- **Status:** Accepted
+- **Status:** Superseded by 0012
 - **Date:** 2026-11-19
 - **Milestone:** M0 (decision), M4/M12 (implementation)
 

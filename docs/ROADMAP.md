@@ -15,8 +15,8 @@ Full milestone definitions and Verify commands: [PLAN.md §6](PLAN.md).
 | M8 | Stress testing | stage 1 (top-down) **done** ([results](results/m8-stress-testing.md), ADR 0009); stage 2 needs M3 |
 | M9 | Fraud | needs Kaggle |
 | M10 | AML | needs Kaggle |
-| M11 | Model risk management | after one model per pillar |
-| M12 | Dashboard, CRO pack, risk API, Tickforge desk | after M11 |
+| M11 | Model risk management | stage 1 **done** for the 5 existing models ([inventory](validation/README.md), ADR 0010); credit, fraud/AML models and HMDA fair lending join after M1-M3, M9-M10 |
+| M12 | Dashboard, CRO pack, risk API, Tickforge desk | **done** ([dashboard data](dashboard/data.json), [CRO pack](cro-pack/cro-pack.pdf), [desk](results/m12-desk.md), ADR 0011, ADR 0012) |
 | M13 | Write-up + audit | last |
 
 Decisions taken 2026-11-19 (all plan recommendations): concept A (full platform), name Bastion,

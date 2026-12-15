@@ -1,0 +1,60 @@
+# Board risk appetite statement for the dashboard and CRO pack (ADR 0011).
+# Thresholds are illustrative policy settings, fixed before the numbers were computed; they are
+# not calibrated to any real bank. `worse: above` means a higher value is worse.
+# Status: green below amber, amber from amber up to red, red at or beyond red.
+version: 1
+metrics:
+  - id: trading_var
+    label: Trading book 1-day 99% VaR (filtered HS)
+    unit: usd
+    worse: above
+    amber: 2000000
+    red: 2500000
+  - id: trading_es
+    label: Trading book 1-day 99% expected shortfall (filtered HS)
+    unit: usd
+    worse: above
+    amber: 2800000
+    red: 3500000
+  - id: saccr_ead
+    label: SA-CCR exposure at default, swap netting set
+    unit: usd
+    worse: above
+    amber: 20000000
+    red: 25000000
+  - id: min_cet1_severely_adverse
+    label: Weakest large bank, minimum CET1 ratio under severely adverse
+    unit: pct
+    worse: below
+    amber: 7.0   # 4.5% minimum plus the 2.5% floor on the stress capital buffer
+    red: 4.5
+  - id: banks_breaking_below_2x
+    label: Large banks breaching 4.5% CET1 before twice the severely adverse shock
+    unit: count
+    worse: above
+    amber: 1
+    red: 3
+  - id: irrbb_outlier_share
+    label: Share of banks failing the 15% EVE outlier test
+    unit: share
+    worse: above
+    amber: 0.25
+    red: 0.40
+  - id: models_flagged
+    label: Inventory models flagged for review
+    unit: count
+    worse: above
+    amber: 1
+    red: 3
+  - id: validations_overdue
+    label: Models with an overdue or stale validation
+    unit: count
+    worse: above
+    amber: 1
+    red: 1
+  - id: desk_limit_breaches
+    label: Tickforge desk limits breached (desk_limits.yaml)
+    unit: count
+    worse: above
+    amber: 1
+    red: 1

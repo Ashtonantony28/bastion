@@ -1,0 +1,22 @@
+id: alm-irrbb
+name: IRRBB (EVE and NII) from Call Report repricing buckets
+pillar: alm
+tier: 1
+owner: Bastion risk analytics
+purpose: >-
+  Economic value of equity and 12-month net interest income sensitivity under the six BCBS
+  interest rate shocks for any US bank, from Call Report repricing and maturity buckets.
+use: IRRBB outlier screening; NII sensitivity input to the stress-test PPNR (M8)
+champion: behavioural-life bucket model with BCBS non-maturity deposit caps
+challenger: contractual-midpoint bucket model; run-prone deposit variant
+source_files: [src/bastion/alm/curves.py, src/bastion/alm/shocks.py, src/bastion/alm/balance_sheet.py, src/bastion/alm/irrbb.py, src/bastion/alm/backtest.py]
+inputs: [alm_position, bank_quarter, treasury_par_curve]
+outputs: [docs/results/m6-alm-liquidity.md]
+adr: ["0007"]
+review_cycle_days: 365
+limitations:
+  - Buckets, not cash flows; optionality (prepayment, deposit behaviour) enters only through fixed lives.
+  - Loans held at amortised cost cannot be checked against reported fair values.
+compensating_controls:
+  - Both deposit assumptions are always reported.
+  - Out-of-sample fair-value backtest on two rate shocks (2013, 2022).

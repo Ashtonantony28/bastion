@@ -8,14 +8,14 @@ analytics, a CCAR-style stress test, and an SR 11-7-style model risk management 
 > Research and portfolio project. Not a production risk system, not a regulatory submission,
 > not investment or credit advice. No real customer data is used.
 
-**Status:** M0 (data platform), M4 (market risk), M5 (counterparty risk), M6 (ALM, IRRBB, liquidity) and M7 (SVB case study, bank early-warning model) complete; M8 stress testing stage 1 (top-down) complete. See [docs/ROADMAP.md](docs/ROADMAP.md) and the full
+**Status:** M0 (data platform), M4 (market risk), M5 (counterparty risk), M6 (ALM, IRRBB, liquidity) and M7 (SVB case study, bank early-warning model) complete; M8 stress testing stage 1 (top-down) complete; M11 model validation stage 1 complete for those five models; M12 risk API, dashboard, CRO pack and Tickforge desk integration complete. See [docs/ROADMAP.md](docs/ROADMAP.md) and the full
 [plan](docs/PLAN.md).
 
 ## Quick start
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev,models,orchestration]"
+pip install -e ".[dev,models,orchestration,service]"
 
 pytest -q                          # unit tests + dbt build over synthetic fixtures
 bastion build --target ci          # dbt models and data tests over fixtures/raw
@@ -24,6 +24,11 @@ export BASTION_DATA=$HOME/bastion-data
 bastion ingest --source core       # FRED, Fed scenarios, Treasury curves, FDIC failures + case study
 bastion ingest --source fdic-quarter --quarters 20221231   # every insured bank, one quarter
 bastion build --target dev         # build the lakehouse over real data
+
+bastion serve                      # risk API, OpenAPI docs at http://127.0.0.1:8000/docs
+bastion dashboard refresh && bastion dashboard build   # site/index.html
+bastion cro-pack --pdf             # docs/cro-pack/cro-pack.{html,pdf}
+bastion report desk                # Tickforge paper desk under Bastion desk risk
 ```
 
 No credentials are needed for the core sources. Later milestones need a Kaggle API token and a
@@ -73,6 +78,34 @@ to the 2025-12-31 Treasury curve.
 - Report: [docs/results/m5-counterparty-risk.md](docs/results/m5-counterparty-risk.md) (`make report-m5`).
 
 ![Exposure profiles: gross, netted and collateralised](docs/results/figures/m5_exposure_profiles.png)
+
+## M12 highlights
+
+- **Risk API** (`bastion serve`, FastAPI, ADR 0011): `POST /market/var` (HS, filtered HS,
+  delta-normal, Monte Carlo on any book), `POST /market/backtest` (Kupiec, Christoffersen, Basel
+  traffic light), `POST /ccr/saccr`, `GET /banks/{cert}/irrbb`, `GET /banks/{cert}/stress`
+  (nine-quarter CET1 path plus reverse stress severity for any insured bank), `/models`.
+  Endpoints compose validated model code only, so the M11 validation covers them.
+- **Dashboard and CRO pack**: headline numbers in a hashed [data.json](docs/dashboard/data.json);
+  a static site built in CI; a print-ready [CRO pack](docs/cro-pack/cro-pack.pdf) with an
+  executive summary generated from the numbers, a green / amber / red **risk appetite** table,
+  and the most severe validation findings per model.
+- **Tickforge desk** (ADR 0012): Bastion reads Tickforge's hash-chained paper-trading log, verifies
+  it, rebuilds position and cash from fills (reconciles to the desk's marks), and runs independent
+  one-minute desk VaR with back-tests, P&L attribution and the shared
+  [desk limits](docs/contracts/desk_limits.yaml). [Results](docs/results/m12-desk.md).
+
+## M11 highlights (stage 1)
+
+Every model built so far has an inventory card and a validation report generated from code
+([docs/validation](docs/validation/README.md), `make validate-all`). CI fails if a model lacks a
+current report.
+
+- Satisfactory: counterparty exposure and VaR. IRRBB is satisfactory with one finding: it
+  overstates 2022 fair-value losses by 3.8pp in aggregate.
+- Flagged for review: the early-warning model and the stress satellites. Since 2019,
+  unrealised losses relative to capital have shifted far outside the training range (CSI 2.2).
+  The satellites miss 2008 residential and C&I losses by more than 60%.
 
 ## M8 highlights (stage 1, top-down)
 

@@ -1,0 +1,23 @@
+id: ccr-exposure
+name: Counterparty exposure, CVA and SA-CCR
+pillar: market
+tier: 1
+owner: Bastion risk analytics
+purpose: >-
+  Simulate interest rate swap exposure (EE, PFE, EEPE) under one-factor Hull-White with netting
+  and a variation-margin CSA; compute unilateral CVA and compare SA-CCR with an IMM-style EAD.
+use: counterparty limit and CVA estimate; SA-CCR as the regulatory benchmark
+champion: Hull-White G1++ Monte Carlo exposure
+challenger: analytic Jamshidian swaption profile (single swap); SA-CCR (BCBS 279)
+source_files: [src/bastion/market/ccr/hull_white.py, src/bastion/market/ccr/swap.py, src/bastion/market/ccr/exposure.py, src/bastion/market/ccr/saccr.py]
+inputs: [treasury_par_curve, market_factor_daily]
+outputs: [docs/results/m5-counterparty-risk.md]
+adr: ["0008"]
+review_cycle_days: 365
+limitations:
+  - One factor, so curve twists are absent and netting between tenors is overstated.
+  - Historical-measure volatility; no swaption calibration.
+  - No wrong-way risk, initial margin or cash flows inside the margin period of risk.
+compensating_controls:
+  - SA-CCR is computed alongside and the higher of the two is reported.
+  - Pricer is checked against QuantLib on every validation run.

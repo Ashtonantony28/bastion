@@ -75,6 +75,23 @@ CRISIS = Split(
 Y2023 = Split(
     "y2023", date(2006, 3, 31), date(2019, 12, 31), date(2022, 12, 31), date(2022, 12, 31)
 )
+# Production refresh (ADR 0013): every quarter whose four-quarter label is fully observed,
+# used only to score the latest filings; the out-of-time evidence comes from CRISIS and Y2023.
+PRODUCTION = Split(
+    "production", date(2006, 3, 31), date(2024, 12, 31), date(2025, 12, 31), date(2025, 12, 31)
+)
+
+
+def prior_correct(p: np.ndarray, base_rate: float) -> np.ndarray:
+    """Map a balanced-class-weight score to a probability at the training base rate.
+
+    Balanced weights fit the model as if both classes were equally frequent, which multiplies the
+    odds by (1 - pi) / pi. Dividing it back out (King and Zeng 2001, prior correction) gives a
+    probability of failure within four quarters at the training base rate pi.
+    """
+    p = np.clip(np.asarray(p, dtype=float), 1e-12, 1 - 1e-12)
+    odds = p / (1 - p) * base_rate / (1 - base_rate)
+    return odds / (1 + odds)
 
 
 @dataclass
@@ -108,11 +125,14 @@ class FittedModels:
     pre: Preprocessor
     logit: LogisticRegression
     gbm: lgb.LGBMClassifier
+    base_rate: float
 
     def score(self, x: pd.DataFrame) -> pd.DataFrame:
+        p = self.logit.predict_proba(self.pre.transform(x))[:, 1]
         return pd.DataFrame(
             {
-                "p_logit": self.logit.predict_proba(self.pre.transform(x))[:, 1],
+                "p_logit": p,
+                "pd_logit": prior_correct(p, self.base_rate),
                 "p_gbm": np.asarray(self.gbm.predict_proba(x[self.features].astype(float)))[:, 1],
             },
             index=x.index,
@@ -143,7 +163,7 @@ def fit(train: pd.DataFrame, feature_set: str) -> FittedModels:
         verbose=-1,
     )
     gbm.fit(train[feats].astype(float), y)
-    return FittedModels(feats, pre, logit, gbm)
+    return FittedModels(feats, pre, logit, gbm, float(y.mean()))
 
 
 def window(df: pd.DataFrame, lo: date, hi: date) -> pd.DataFrame:

@@ -122,3 +122,15 @@ def test_driver_derivation_and_blend():
     base, stress = d.fillna(0), d.fillna(0) * 2
     assert drivers.blend(base, stress, 0.0).equals(base)
     assert np.allclose(drivers.blend(base, stress, 1.0), stress)
+
+
+def test_range_exceedance_measures_extrapolation():
+    import pandas as pd
+
+    from bastion.stress.satellite import Satellite, range_exceedance
+
+    sat = Satellite("x", 0.0, 0.0, {"hpi_yoy": -0.1}, 0.5, 10, ())
+    train = pd.DataFrame({"hpi_yoy": [-1.0, 0.0, 9.0]})
+    assert range_exceedance(sat, train, pd.DataFrame({"hpi_yoy": [0.0, 5.0]})) == ("", 0.0)
+    k, x = range_exceedance(sat, train, pd.DataFrame({"hpi_yoy": [-6.0, 2.0]}))
+    assert k == "hpi_yoy" and abs(x - 0.5) < 1e-12

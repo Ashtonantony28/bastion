@@ -17,16 +17,27 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install
-        run: pip install -e ".[dev,models,orchestration]"
+        run: pip install -e ".[dev,models,orchestration,service]"
       - name: Ruff
         run: ruff check src tests && ruff format --check src tests
       - name: Mypy
         run: mypy src
       - name: Fixtures are current
         run: bastion fixtures --check
+      - name: Every model has a current validation report (M11)
+        run: bastion mrm check
       - name: Unit tests (no network)
         run: pytest -q
       - name: dbt build over fixtures
         env:
           BASTION_DATA: ${{ runner.temp }}/bastion
         run: bastion build --target ci
+      - name: Build the risk dashboard and CRO pack from committed data (M12)
+        run: bastion dashboard build && bastion cro-pack --pdf
+      - name: Upload dashboard site and CRO pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: bastion-dashboard
+          path: |
+            site/
+            docs/cro-pack/
